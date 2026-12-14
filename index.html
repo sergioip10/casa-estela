@@ -36,6 +36,7 @@ h2{font-size:1.45rem;margin:.2rem 0 .8rem}
 .r-salon{grid-column:2/5;grid-row:4/6;background:#f1ead9}
 .r-tendedero{grid-column:1;grid-row:6;background:#e9efe0}
 .r-cocina{grid-column:2/4;grid-row:6}.r-entrada{grid-column:4;grid-row:6}
+.wardrobe{display:block;margin-top:.45rem;padding:.28rem .5rem;border:1.5px solid #b98d5f;border-radius:6px;background:repeating-linear-gradient(90deg,#e8d3ae 0 1.6rem,#d8b98a 1.6rem 1.68rem);color:#5d4a2f;font-size:.75rem}
 .note{font-size:.85rem;color:var(--muted)}
 /* Propuestas */
 .prop{border-top:6px solid var(--accent)}
@@ -98,9 +99,9 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
   <h2>Plano esquemático</h2>
   <p class="lead">Planta alargada norte-sur como en el plano: dormitorios y baños al norte y centro, salón-comedor y cocina abierta al sur, terraza cubierta y tendedero en la franja oeste y entrada por el sureste. Medidas aproximadas.</p>
   <div class="plan" aria-label="Plano esquemático de la vivienda según el plano comercial">
-    <div class="room r-d1"><b>Dormitorio 1</b><span>11,95 m² · noroeste</span></div>
+    <div class="room r-d1"><b>Dormitorio 1</b><span>11,95 m² · noroeste</span><span class="wardrobe">Armario empotrado · lado este, junto al baño 1</span></div>
     <div class="room r-b1"><b>Baño 1</b><span>4,09 m² · noreste</span></div>
-    <div class="room r-d2"><b>Dormitorio 2</b><span>10,07 m² · oeste</span></div>
+    <div class="room r-d2"><b>Dormitorio 2</b><span>10,07 m² · oeste</span><span class="wardrobe">Armario empotrado · pared sur</span></div>
     <div class="room r-dist"><b>Distribuidor</b><span>2,44 m²</span></div>
     <div class="room r-b2"><b>Baño 2</b><span>4,04 m² · este</span></div>
     <div class="room r-terraza"><b>Terraza cubierta</b><span>3,57 m² · franja oeste</span></div>
@@ -290,8 +291,8 @@ try {
   wall(5.25, 3.45, 1.45, 0.1);                   // baño 2 norte
   wall(5.25, 3.55, 0.1, 0.75); wall(5.25, 5.1, 0.1, 1.25); // baño 2 oeste (puerta)
   wall(5.25, 6.35, 1.45, 0.1);                   // baño 2 / salón
-  wall(1.1, 6.35, 3.25, 0.1);                    // D2 sur / armario
-  wall(4.35, 6.35, 0.1, 0.6);                    // armario este
+  wall(1.1, 6.35, 0.35, 0.1);                    // D2 sur, tramo oeste del armario empotrado
+  // El resto del frente sur del D2 es el armario empotrado (mobiliario, no tabique)
   wall(1.1, 11.1, 2.5, 0.1);                     // tabique TV salón/cocina
 
   const glass = new THREE.MeshStandardMaterial({ color: 0xbcd6e2, transparent: true, opacity: 0.35, roughness: 0.15 });
@@ -307,14 +308,40 @@ try {
 
   // Mobiliario según el plano
   const WHITE = 0xfbfaf7, OAK = 0xb98d5f, FABRIC = 0xe7ddcb, OLIVE = 0x7a8450, TERRA = 0xc06b4a;
-  // Dormitorio 1: cama contra pared norte, mesillas, armario este
+  // Armarios empotrados: mobiliario con frente de puertas, no tabiques.
+  // En el plano son bloques blancos de línea fina; aquí, roble claro con
+  // divisiones y tiradores para que se lean como mueble a cualquier altura
+  // de pared. Altura 2,4 m, independiente del conmutador de paredes.
+  const WARD_BODY = 0xa87f52, WARD_DOOR = 0xd8b98a, BRONZE = 0x6e5a3e;
+  function wardrobe(x, z, w, d, doors, front) {
+    // front: 'west' (puertas mirando al oeste) o 'north' (mirando al norte)
+    box(x, z, w, d, 2.4, WARD_BODY);
+    box(x - 0.02, z - 0.02, w + 0.04, d + 0.04, 0.06, WARD_BODY, 2.4); // cornisa
+    const gap = 0.025, inset = 0.06;
+    for (let i = 0; i < doors; i++) {
+      if (front === 'west') {
+        const dz = (d - gap * (doors + 1)) / doors;
+        const zz = z + gap + i * (dz + gap);
+        box(x - 0.035, zz, 0.035, dz, 2.4 - inset * 2, WARD_DOOR, inset);
+        box(x - 0.075, zz + dz - 0.09, 0.03, 0.035, 0.42, BRONZE, 1.0); // tirador
+      } else {
+        const dx = (w - gap * (doors + 1)) / doors;
+        const xx = x + gap + i * (dx + gap);
+        box(xx, z - 0.035, dx, 0.035, 2.4 - inset * 2, WARD_DOOR, inset);
+        box(xx + dx - 0.09, z - 0.075, 0.035, 0.03, 0.42, BRONZE, 1.0); // tirador
+      }
+    }
+  }
+  // Dormitorio 1: cama contra pared norte, mesillas, armario empotrado al
+  // este pegado al tabique del baño 1, franja norte (puertas al oeste)
   box(2.15, 0.25, 1.6, 2.0, 0.45, WHITE); box(2.15, 0.25, 1.6, 0.55, 0.55, FABRIC);
   box(1.65, 0.25, 0.4, 0.4, 0.45, OAK); box(3.85, 0.25, 0.4, 0.4, 0.45, OAK);
-  box(4.45, 0.1, 0.5, 1.9, 2.2, 0xe9e2d2);
-  // Dormitorio 2: dos camas individuales al norte, armario sur
+  wardrobe(4.45, 0.1, 0.5, 1.9, 3, 'west');
+  // Dormitorio 2: dos camas individuales al norte, armario empotrado en la
+  // pared sur, cuerpo entre D2 y salón con puertas mirando al norte (al D2)
   box(1.35, 3.45, 0.95, 2.0, 0.45, WHITE); box(3.05, 3.45, 0.95, 2.0, 0.45, WHITE);
   box(2.42, 3.45, 0.45, 0.4, 0.45, OAK);
-  box(1.5, 6.42, 2.75, 0.5, 2.2, 0xe9e2d2);
+  wardrobe(1.45, 6.4, 2.85, 0.52, 4, 'north');
   // Baño 1: ducha/bañera norte, WC y lavabo este
   box(5.1, 0.12, 1.45, 0.8, 0.55, WHITE);
   cyl(6.32, 1.25, 0.21, 0.42, WHITE); box(5.95, 1.62, 0.62, 0.55, 0.85, WHITE);
