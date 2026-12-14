@@ -86,14 +86,14 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
   <div id="visor3d" aria-label="Maqueta tridimensional interactiva de la vivienda">
     <div class="v3d-msg" id="v3d-msg">Cargando maqueta 3D…</div>
   </div>
-  <p class="note">Coordenadas tomadas del plano comercial (contorno, pilares, huecos y formas de cada estancia); medidas aproximadas que habrá que confirmar en obra. Los pilares y armarios mantienen su altura aunque bajes las paredes, para que se distingan de los tabiques.</p>
+  <p class="note">Coordenadas tomadas del plano comercial (contorno, pilares, huecos y formas de cada estancia); medidas aproximadas que habrá que confirmar en obra. Paredes y pilares comparten color, como en la vivienda real: el pilar se distingue por su grosor y saliente, y mantiene su altura aunque bajes las paredes. Los armarios son mueble diferenciado.</p>
 </section>
 
 <section id="plano">
   <h2>Plano esquemático</h2>
   <p class="lead">Planta dibujada desde las mismas coordenadas medidas sobre el plano comercial que usa la maqueta 3D: contorno con sus retranqueos, pilares rodeando los armarios empotrados, bloque macizo de instalaciones entre los dos baños y estancias con su forma real, no rectángulos perfectos. Las superficies son las del plano; la geometría es aproximada y habrá que confirmarla en obra.</p>
   <div class="plan2d"><div id="plan2d" role="img" aria-label="Plano de la vivienda dibujado desde la misma geometría que la maqueta 3D"></div>
-  <div class="legend"><span><i style="background:#1b2340"></i>Paredes</span><span><i style="background:#46538a"></i>Pilares y bloque de instalaciones</span><span><i style="background:#d8b98a"></i>Armarios empotrados</span><span><i style="background:#bcd6e2"></i>Ventanas y corredera</span></div></div>
+  <div class="legend"><span><i style="background:#1b2340"></i>Paredes, pilares y bloque de instalaciones</span><span><i style="background:#d8b98a"></i>Armarios empotrados</span><span><i style="background:#bcd6e2"></i>Ventanas y corredera</span></div></div>
   <p class="note">Calidades previstas: tarima vinílica imitación madera, cocina con inducción, horno, microondas y encimera de cuarzo, armarios empotrados, aire acondicionado frío-calor por conductos, agua caliente por aerotermia y doble acristalamiento. Zonas comunes con piscina, solárium, jardín y zona infantil.</p>
 </section>
 
@@ -208,16 +208,16 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
 "pillars":[
  [0.02,0.14,0.25,0.51],[5.94,0.14,0.21,0.60],[0.02,2.40,0.25,1.04],
  [0.02,4.61,0.25,1.51],[0.27,5.68,1.03,0.58],[3.33,5.68,0.12,0.66],
- [3.58,2.45,0.72,0.26],[0.98,6.34,0.25,0.56],[0.98,9.70,0.48,0.45],
+ [3.58,1.94,0.72,0.08],[0.98,6.34,0.25,0.56],[0.98,9.37,0.48,0.55],
  [4.30,2.71,1.85,0.63],[5.81,4.72,0.48,1.26],[5.97,10.83,0.32,0.79],
  [0.02,11.00,0.20,0.62]
 ],
 "wardrobes":[
- {"x":3.58,"z":0.39,"w":0.72,"d":2.06,"doors":3,"front":"west"},
+ {"x":3.58,"z":0.39,"w":0.72,"d":1.55,"doors":3,"front":"west"},
  {"x":1.30,"z":5.68,"w":2.03,"d":0.58,"doors":4,"front":"north"}
 ],
 "glazing":[
- [0.02,0.65,0.25,1.75],[0.02,3.44,0.25,1.17],[0.98,6.90,0.25,2.00]
+ [0.02,0.65,0.25,1.75],[0.02,3.44,0.25,1.17],[0.98,6.90,0.25,1.05]
 ]}
 </script>
 <script>
@@ -232,7 +232,7 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
   });
   G.glazing.forEach(function(g){el('rect',{x:g[0],y:g[1],width:g[2],height:g[3],fill:'#bcd6e2'});});
   G.walls.forEach(function(w){el('rect',{x:w[0],y:w[1],width:w[2],height:w[3],fill:'#1b2340'});});
-  G.pillars.forEach(function(w){el('rect',{x:w[0],y:w[1],width:w[2],height:w[3],fill:'#46538a'});});
+  G.pillars.forEach(function(w){el('rect',{x:w[0],y:w[1],width:w[2],height:w[3],fill:'#1b2340'});});
   G.wardrobes.forEach(function(w){
     el('rect',{x:w.x,y:w.z,width:w.w,height:w.d,fill:'#d8b98a',stroke:'#a87f52','stroke-width':0.03});
     for(var i=1;i<w.doors;i++){
@@ -326,12 +326,11 @@ try {
     m.position.set(x + w / 2, 0.5, z + d / 2);
     m.castShadow = true; m.receiveShadow = true; home.add(m); walls.push(m);
   });
-  const pillarMat = mat(0xe0d4bd, 0.92);
+  const pillarMat = wallMat; // mismo material que las paredes
   GEO.pillars.forEach(([x, z, w, d]) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, 2.55, d), pillarMat);
     m.position.set(x + w / 2, 1.275, z + d / 2);
     m.castShadow = true; m.receiveShadow = true; home.add(m);
-    box(x - 0.015, z - 0.015, w + 0.03, d + 0.03, 0.05, 0xcbb995, 2.55);
   });
 
   const glass = new THREE.MeshStandardMaterial({ color: 0xbcd6e2, transparent: true, opacity: 0.35, roughness: 0.15 });
@@ -390,16 +389,16 @@ try {
   box(1.23, 10.85, 3.97, 0.56, 0.92, 0xe9e2d2); box(1.23, 10.85, 3.97, 0.56, 0.05, 0x8a8f8c, 0.92);
   box(1.85, 10.93, 0.55, 0.4, 0.04, 0x555b58, 0.97);
   box(3.05, 10.92, 0.58, 0.45, 0.03, 0x222222, 0.97);
-  box(1.30, 9.45, 0.72, 0.68, 1.9, 0xd7dbd8); // nevera NV
+  box(1.46, 9.45, 0.66, 0.68, 1.9, 0xd7dbd8); // nevera NV, al este del pilar
   // Terraza estrecha y tendedero
-  box(0.17, 7.0, 0.62, 0.62, 0.72, FABRIC); box(0.17, 8.35, 0.62, 0.62, 0.72, FABRIC);
-  cyl(0.48, 7.98, 0.24, 0.5, OAK);
+  box(0.08, 7.0, 0.55, 0.62, 0.72, FABRIC); box(0.08, 8.35, 0.55, 0.62, 0.72, FABRIC);
+  cyl(0.36, 7.98, 0.20, 0.5, OAK);
   box(0.15, 10.2, 0.7, 0.08, 1.1, 0xb9c0bd, 0.5);
 
   // Cocina premium: península al este de la nevera, taburetes al sur
   const premium = new THREE.Group(); premium.visible = false; home.add(premium);
-  box(2.02, 9.45, 1.65, 0.62, 0.92, 0xe9e2d2, 0, premium);
-  box(2.02, 9.45, 1.65, 0.62, 0.05, 0x8a8f8c, 0.92, premium);
+  box(2.12, 9.45, 1.55, 0.62, 0.92, 0xe9e2d2, 0, premium);
+  box(2.12, 9.45, 1.55, 0.62, 0.05, 0x8a8f8c, 0.92, premium);
   [2.45, 3.25].forEach(x => { cyl(x, 10.38, 0.19, 0.68, OAK, 0, premium); });
 
   // Etiquetas
