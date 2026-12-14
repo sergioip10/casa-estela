@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Estela · Proyecto de vivienda</title>
+<meta name="description" content="Proyecto compartido de la vivienda Estela: estancias, propuestas de decoración, coherencia, decisiones y presupuesto orientativo.">
+<style>
+:root{--bg:#f7f3ec;--card:#fffdf8;--ink:#2c2a26;--muted:#6f6a5f;--line:#e5dccb;--olive:#7a8450;--terra:#c06b4a;--blue:#6d8296;--accent:var(--olive);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{padding:2.2rem 1.2rem 1.4rem;text-align:center;background:linear-gradient(160deg,#efe7d8,#f7f3ec)}
+header .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--muted)}
+h1{margin:.3rem 0;font-size:clamp(1.9rem,6vw,3rem);font-weight:650}
+header p{margin:.2rem auto;max-width:38rem;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:.6rem;background:rgba(247,243,236,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-size:.9rem;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+main{max-width:64rem;margin:0 auto;padding:1.2rem}
+section{margin:2rem 0}
+h2{font-size:1.45rem;margin:.2rem 0 .8rem}
+.lead{color:var(--muted);max-width:44rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;box-shadow:0 2px 10px rgba(60,50,30,.05)}
+.card h3{margin:.1rem 0 .4rem;font-size:1.08rem}
+.m2{font-size:1.7rem;font-weight:650;color:var(--accent)}
+.card p{margin:.35rem 0;color:var(--muted);font-size:.94rem}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+/* Plano esquemático */
+.plan{display:grid;gap:.5rem;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(4.2rem,auto)}
+.room{border:1.5px solid var(--line);border-radius:12px;padding:.55rem;background:var(--card);font-size:.82rem}
+.room b{display:block;font-size:.9rem}
+.room span{color:var(--muted)}
+.r-salon{grid-column:1/5;grid-row:1/3;background:#f1ead9}
+.r-cocina{grid-column:5/7}
+.r-terraza{grid-column:5/7;background:#e9efe0}
+.r-d1{grid-column:1/4}.r-d2{grid-column:4/7}
+.r-b1{grid-column:1/3}.r-b2{grid-column:3/5}.r-dist{grid-column:5/7}
+.note{font-size:.85rem;color:var(--muted)}
+/* Propuestas */
+.prop{border-top:6px solid var(--accent)}
+.prop.terra{--accent:var(--terra)}.prop.blue{--accent:var(--blue)}
+.prop ul{margin:.4rem 0;padding-left:1.15rem}
+.prop li{margin:.25rem 0;font-size:.94rem}
+.pros li::marker{content:"✓ ";color:var(--olive);font-weight:700}
+.cons li::marker{content:"– ";color:var(--terra);font-weight:700}
+.swatches{display:flex;gap:.45rem;margin:.6rem 0}
+.sw{width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line)}
+/* Checklist y presupuesto */
+.check label{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.check input{margin-top:.25rem;width:1.05rem;height:1.05rem;accent-color:var(--olive)}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid var(--line);font-size:.94rem}
+th{background:#f1ead9}
+td.num,th.num{text-align:right;white-space:nowrap}
+footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.88rem}
+@media(max-width:560px){.plan{grid-template-columns:repeat(2,1fr)}.room{grid-column:auto!important;grid-row:auto!important}.r-salon{grid-column:1/3!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Promoción Estela · Portal 2 · P02-B</div>
+  <h1>Nuestra casa futura</h1>
+  <p>2 dormitorios · 2 baños · 58,81 m² útiles interiores + 5,21 m² de terrazas. Un proyecto para decidir juntos cómo la amueblamos y decoramos.</p>
+</header>
+<nav>
+  <a href="#plano">Plano</a><a href="#estancias">Estancias</a><a href="#propuestas">Propuestas</a>
+  <a href="#coherencia">Coherencia</a><a href="#decisiones">Decisiones</a><a href="#presupuesto">Presupuesto</a>
+</nav>
+<main>
+
+<section id="plano">
+  <h2>Plano esquemático</h2>
+  <p class="lead">Distribución orientativa a partir del plano comercial; las medidas son aproximadas y habrá que confirmarlas en obra.</p>
+  <div class="plan" aria-label="Plano esquemático de la vivienda">
+    <div class="room r-salon"><b>Salón-comedor</b><span>21,22 m² · el corazón de la casa</span></div>
+    <div class="room r-cocina"><b>Cocina</b><span>5,00 m² · opción premium con península</span></div>
+    <div class="room r-terraza"><b>Terraza cubierta</b><span>3,57 m² + tendedero 1,64 m²</span></div>
+    <div class="room r-d1"><b>Dormitorio principal</b><span>11,95 m²</span></div>
+    <div class="room r-d2"><b>Dormitorio 2</b><span>10,07 m² · despacho e invitados</span></div>
+    <div class="room r-b1"><b>Baño 1</b><span>4,09 m² · ducha</span></div>
+    <div class="room r-b2"><b>Baño 2</b><span>4,04 m²</span></div>
+    <div class="room r-dist"><b>Distribuidor</b><span>2,44 m²</span></div>
+  </div>
+  <p class="note">Calidades previstas: tarima vinílica imitación madera, cocina con inducción, horno, microondas y encimera de cuarzo, armarios empotrados, aire acondicionado frío-calor por conductos, agua caliente por aerotermia y doble acristalamiento. Zonas comunes con piscina, solárium, jardín y zona infantil.</p>
+</section>
+
+<section id="estancias">
+  <h2>Estancias</h2>
+  <div class="grid">
+    <article class="card"><span class="tag">Día a día</span><h3>Salón-comedor</h3><div class="m2">21,22 m²</div><p>Sofá cómodo, mesa para comer a diario y con amigos, y tele a buena distancia. Es la estancia que manda: aquí va la mayor parte del presupuesto.</p></article>
+    <article class="card"><span class="tag">Decisión abierta</span><h3>Cocina</h3><div class="m2">5,00 m²</div><p>Estándar cerrada o premium abierta con península. La premium gana luz y vida social; a cambio, el paso junto a la península queda estrecho (unos 55 cm).</p></article>
+    <article class="card"><span class="tag">Descanso</span><h3>Dormitorio principal</h3><div class="m2">11,95 m²</div><p>Cama de 160 si cabe con holgura o de 150 con rincón de lectura. Armario empotrado ya incluido.</p></article>
+    <article class="card"><span class="tag">Polivalente</span><h3>Dormitorio 2</h3><div class="m2">10,07 m²</div><p>Despacho para teletrabajar y, a la vez, cuarto de invitados con sofá cama. La pieza que más cambia según la propuesta.</p></article>
+    <article class="card"><span class="tag">2 baños</span><h3>Baños</h3><div class="m2">4,09 + 4,04 m²</div><p>Gres porcelánico, ducha con mampara en el principal. Poco que comprar: espejo, almacenaje y textiles en el color de acento.</p></article>
+    <article class="card"><span class="tag">Exterior</span><h3>Terraza y tendedero</h3><div class="m2">3,57 + 1,64 m²</div><p>Dos sillones pequeños y mesa auxiliar para café o lectura; tendedero para la colada sin invadir la terraza.</p></article>
+  </div>
+</section>
+
+<section id="propuestas">
+  <h2>Tres propuestas de vivienda completa</h2>
+  <p class="lead">Cada propuesta amuebla toda la casa con un criterio único. Ninguna está elegida todavía: están para compararlas y mezclar lo mejor de cada una.</p>
+  <div class="grid">
+    <article class="card prop">
+      <span class="tag">Acento oliva</span><h3>1 · Equilibrada, día a día</h3>
+      <div class="swatches"><span class="sw" style="background:#f5efe3"></span><span class="sw" style="background:#c9a87c"></span><span class="sw" style="background:#7a8450"></span></div>
+      <p>Salón según el plano, cocina estándar y dormitorio 2 como despacho con sofá cama.</p>
+      <ul class="pros"><li>La más práctica para la rutina entre semana</li><li>Teletrabajo resuelto sin invadir el salón</li><li>Sin obra ni sobrecoste de cocina premium</li></ul>
+      <ul class="cons"><li>Menos lucida cuando vienen amigos a comer</li><li>Cocina cerrada, menos luz en el salón</li></ul>
+    </article>
+    <article class="card prop terra">
+      <span class="tag">Acento terracota</span><h3>2 · Social, comidas con amigos</h3>
+      <div class="swatches"><span class="sw" style="background:#f5efe3"></span><span class="sw" style="background:#c9a87c"></span><span class="sw" style="background:#c06b4a"></span></div>
+      <p>Cocina premium abierta con península, mesa para seis y dormitorio 2 como cuarto de invitados.</p>
+      <ul class="pros"><li>La casa se abre: cocinar y estar con gente a la vez</li><li>Invitados cómodos con cama de verdad</li><li>Más sensación de amplitud en 58 m²</li></ul>
+      <ul class="cons"><li>Paso estrecho junto a la península</li><li>Olores y ruido de cocina en el salón</li><li>Despacho a reubicar</li></ul>
+    </article>
+    <article class="card prop blue">
+      <span class="tag">Acento azul grisáceo</span><h3>3 · Cine y descanso</h3>
+      <div class="swatches"><span class="sw" style="background:#f5efe3"></span><span class="sw" style="background:#c9a87c"></span><span class="sw" style="background:#6d8296"></span></div>
+      <p>Sofá chaise longue orientado a la tele, dormitorio principal con rincón de lectura y terraza de sillón.</p>
+      <ul class="pros"><li>El mejor salón para pelis y fútbol</li><li>Descanso muy cuidado en dormitorio y terraza</li></ul>
+      <ul class="cons"><li>Mesa de comedor más justa para grupos</li><li>Chaise longue manda en la distribución</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="coherencia">
+  <h2>Criterio de coherencia decorativa</h2>
+  <div class="card">
+    <p><strong>Una base única para toda la casa:</strong> blanco cálido, roble claro en diálogo con la tarima vinílica, lino lavado, yute y negro mate o bronce en dosis pequeñas. La encimera de cuarzo actúa como neutro.</p>
+    <p><strong>Un solo color de acento</strong> (oliva, terracota o azul grisáceo) repetido en textiles y objetos pequeños de cada estancia, en torno a un 10 % del conjunto. Nada de muebles grandes saturados.</p>
+    <p><strong>Tendencias aplicadas con cabeza:</strong> minimalismo cálido, curvas suaves, almacenaje cerrado y piezas multifunción. El dinero va a lo que se usa cada día: sofá, cama y mesa.</p>
+    <p><strong>Regla de oro:</strong> ninguna pieza puede bloquear pasos, puertas o ventanas. Si una distribución genera un aviso, se recoloca o se retira.</p>
+  </div>
+</section>
+
+<section id="decisiones">
+  <h2>Decisiones y checklist</h2>
+  <p class="lead">Marca lo que vayamos cerrando; queda guardado en este navegador.</p>
+  <div class="card check" id="checklist">
+    <label><input type="checkbox" data-k="premium"><span>Cocina premium sí/no, con precio por escrito</span></label>
+    <label><input type="checkbox" data-k="personalizaciones"><span>Catálogo de personalizaciones y fecha límite</span></label>
+    <label><input type="checkbox" data-k="suelo"><span>Confirmar por escrito si hay suelo radiante refrescante (no consta en la memoria vinculante)</span></label>
+    <label><input type="checkbox" data-k="enchufes"><span>Enchufes, red e iluminación por estancia</span></label>
+    <label><input type="checkbox" data-k="armarios"><span>Interiores de armarios empotrados</span></label>
+    <label><input type="checkbox" data-k="dorm2"><span>Uso del dormitorio 2: despacho, invitados o mixto</span></label>
+    <label><input type="checkbox" data-k="cama"><span>Cama principal de 160 o de 150</span></label>
+    <label><input type="checkbox" data-k="tele"><span>Tamaño de tele según distancia al sofá</span></label>
+    <label><input type="checkbox" data-k="medidas"><span>Medidas reales en obra antes de comprar muebles grandes</span></label>
+    <label><input type="checkbox" data-k="entrega"><span>Revisión de calidades y garantías a la entrega</span></label>
+  </div>
+</section>
+
+<section id="presupuesto">
+  <h2>Presupuesto orientativo por estancia</h2>
+  <p class="lead">Rangos de mercado orientativos para amueblar desde cero con calidad media; sirven para priorizar, no son precios cerrados.</p>
+  <table>
+    <thead><tr><th>Estancia</th><th>Prioridad</th><th class="num">Orientativo</th></tr></thead>
+    <tbody>
+      <tr><td>Salón-comedor (sofá, mesa, sillas, mueble TV)</td><td>Imprescindible</td><td class="num">2.500–5.000 €</td></tr>
+      <tr><td>Dormitorio principal (cama, colchón, mesillas)</td><td>Imprescindible</td><td class="num">1.200–2.500 €</td></tr>
+      <tr><td>Dormitorio 2 (escritorio, silla, sofá cama)</td><td>Imprescindible</td><td class="num">800–1.800 €</td></tr>
+      <tr><td>Cocina (menaje y pequeños electrodomésticos)</td><td>Imprescindible</td><td class="num">400–900 €</td></tr>
+      <tr><td>Baños (espejos, almacenaje, textiles)</td><td>Deseable</td><td class="num">300–700 €</td></tr>
+      <tr><td>Terraza (sillones y mesa auxiliar)</td><td>Deseable</td><td class="num">250–600 €</td></tr>
+      <tr><td>Iluminación, alfombras y decoración</td><td>Capricho</td><td class="num">500–1.200 €</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+<footer>Proyecto en curso · Medidas aproximadas del plano comercial · Hecho para decidir en pareja</footer>
+<script>
+(function(){
+  var boxes=document.querySelectorAll('#checklist input[type=checkbox]');
+  boxes.forEach(function(b){
+    var k='casa-estela-'+b.dataset.k;
+    try{ b.checked = localStorage.getItem(k)==='1'; }catch(e){}
+    b.addEventListener('change',function(){ try{ localStorage.setItem(k,b.checked?'1':'0'); }catch(e){} });
+  });
+})();
+</script>
+</body>
+</html>
