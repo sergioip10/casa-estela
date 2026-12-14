@@ -25,18 +25,12 @@ h2{font-size:1.45rem;margin:.2rem 0 .8rem}
 .m2{font-size:1.7rem;font-weight:650;color:var(--accent)}
 .card p{margin:.35rem 0;color:var(--muted);font-size:.94rem}
 .tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-/* Plano esquemático */
-.plan{display:grid;gap:.4rem;grid-template-columns:1fr 2.2fr 1fr 1.2fr;grid-template-rows:repeat(6,minmax(3.4rem,auto))}
-.room{border:1.5px solid var(--line);border-radius:12px;padding:.55rem;background:var(--card);font-size:.82rem}
-.room b{display:block;font-size:.9rem}
-.room span{color:var(--muted)}
-.r-d1{grid-column:2/4;grid-row:1;background:#f1ead9}.r-b1{grid-column:4;grid-row:1}
-.r-d2{grid-column:2/3;grid-row:2/4}.r-dist{grid-column:3;grid-row:2/5}.r-b2{grid-column:4;grid-row:2/4}
-.r-terraza{grid-column:1;grid-row:4/6;background:#e9efe0}
-.r-salon{grid-column:2/5;grid-row:4/6;background:#f1ead9}
-.r-tendedero{grid-column:1;grid-row:6;background:#e9efe0}
-.r-cocina{grid-column:2/4;grid-row:6}.r-entrada{grid-column:4;grid-row:6}
-.wardrobe{display:block;margin-top:.45rem;padding:.28rem .5rem;border:1.5px solid #b98d5f;border-radius:6px;background:repeating-linear-gradient(90deg,#e8d3ae 0 1.6rem,#d8b98a 1.6rem 1.68rem);color:#5d4a2f;font-size:.75rem}
+/* Plano 2D desde la misma geometría que la maqueta */
+.plan2d{max-width:26rem;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem}
+.plan2d svg{display:block;width:100%;height:auto}
+.plan2d text{font-family:system-ui,sans-serif;fill:#2c2a26}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin:.6rem 0 0;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.3rem;vertical-align:-.12rem;border:1px solid var(--line)}
 .note{font-size:.85rem;color:var(--muted)}
 /* Propuestas */
 .prop{border-top:6px solid var(--accent)}
@@ -63,7 +57,7 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
 .v3d-bar button{font:inherit;font-size:.9rem;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .v3d-bar button[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#fff}
 .v3d-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem;color:var(--muted)}
-@media(max-width:560px){.plan{grid-template-columns:repeat(2,1fr)}.room{grid-column:auto!important;grid-row:auto!important}.r-salon{grid-column:1/3!important}}
+
 </style>
 </head>
 <body>
@@ -80,7 +74,7 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
 
 <section id="maqueta">
   <h2>Maqueta 3D de la vivienda</h2>
-  <p class="lead">Distribución rehecha siguiendo el plano comercial de la vivienda: zona de noche al norte, salón y cocina abierta al sur, terraza y tendedero en la franja oeste y entrada por el sureste. Medidas aproximadas escaladas desde las superficies del plano. Arrastra con un dedo o el ratón para girar, pellizca o usa la rueda para acercar, y prueba las vistas y la cocina premium.</p>
+  <p class="lead">Geometría medida sobre el plano comercial: zona de noche al norte, salón y cocina abierta al sur, terraza y tendedero en la franja oeste estrecha y entrada por el sureste, con los pilares y el bloque entre baños en su sitio. Arrastra con un dedo o el ratón para girar, pellizca o usa la rueda para acercar, y prueba las vistas y la cocina premium.</p>
   <div class="v3d-bar" role="group" aria-label="Vistas de la maqueta">
     <button type="button" data-view="general">Vista general</button>
     <button type="button" data-view="cenital">Cenital</button>
@@ -92,24 +86,14 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
   <div id="visor3d" aria-label="Maqueta tridimensional interactiva de la vivienda">
     <div class="v3d-msg" id="v3d-msg">Cargando maqueta 3D…</div>
   </div>
-  <p class="note">La geometría sigue la distribución del plano comercial (posición de estancias, accesos y huecos), con medidas aproximadas escaladas desde las superficies; habrá que confirmarlas en obra.</p>
+  <p class="note">Coordenadas tomadas del plano comercial (contorno, pilares, huecos y formas de cada estancia); medidas aproximadas que habrá que confirmar en obra. Los pilares y armarios mantienen su altura aunque bajes las paredes, para que se distingan de los tabiques.</p>
 </section>
 
 <section id="plano">
   <h2>Plano esquemático</h2>
-  <p class="lead">Planta alargada norte-sur como en el plano: dormitorios y baños al norte y centro, salón-comedor y cocina abierta al sur, terraza cubierta y tendedero en la franja oeste y entrada por el sureste. Medidas aproximadas.</p>
-  <div class="plan" aria-label="Plano esquemático de la vivienda según el plano comercial">
-    <div class="room r-d1"><b>Dormitorio 1</b><span>11,95 m² · noroeste</span><span class="wardrobe">Armario empotrado · lado este, junto al baño 1</span></div>
-    <div class="room r-b1"><b>Baño 1</b><span>4,09 m² · noreste</span></div>
-    <div class="room r-d2"><b>Dormitorio 2</b><span>10,07 m² · oeste</span><span class="wardrobe">Armario empotrado · pared sur</span></div>
-    <div class="room r-dist"><b>Distribuidor</b><span>2,44 m²</span></div>
-    <div class="room r-b2"><b>Baño 2</b><span>4,04 m² · este</span></div>
-    <div class="room r-terraza"><b>Terraza cubierta</b><span>3,57 m² · franja oeste</span></div>
-    <div class="room r-salon"><b>Salón-comedor</b><span>21,22 m² · centro-sur, corredera a terraza</span></div>
-    <div class="room r-tendedero"><b>Tendedero</b><span>1,64 m²</span></div>
-    <div class="room r-cocina"><b>Cocina</b><span>5,00 m² · abierta, encimera al sur</span></div>
-    <div class="room r-entrada"><b>Entrada</b><span>sureste</span></div>
-  </div>
+  <p class="lead">Planta dibujada desde las mismas coordenadas medidas sobre el plano comercial que usa la maqueta 3D: contorno con sus retranqueos, pilares rodeando los armarios empotrados, bloque macizo de instalaciones entre los dos baños y estancias con su forma real, no rectángulos perfectos. Las superficies son las del plano; la geometría es aproximada y habrá que confirmarla en obra.</p>
+  <div class="plan2d"><div id="plan2d" role="img" aria-label="Plano de la vivienda dibujado desde la misma geometría que la maqueta 3D"></div>
+  <div class="legend"><span><i style="background:#1b2340"></i>Paredes</span><span><i style="background:#46538a"></i>Pilares y bloque de instalaciones</span><span><i style="background:#d8b98a"></i>Armarios empotrados</span><span><i style="background:#bcd6e2"></i>Ventanas y corredera</span></div></div>
   <p class="note">Calidades previstas: tarima vinílica imitación madera, cocina con inducción, horno, microondas y encimera de cuarzo, armarios empotrados, aire acondicionado frío-calor por conductos, agua caliente por aerotermia y doble acristalamiento. Zonas comunes con piscina, solárium, jardín y zona infantil.</p>
 </section>
 
@@ -199,6 +183,76 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
 
 </main>
 <footer>Proyecto en curso · Medidas aproximadas del plano comercial · Hecho para decidir en pareja</footer>
+
+<script type="application/json" id="geo-data">
+{"rooms":[
+ {"name":"Dormitorio 1","m2":"11,95 m²","fill":"#e8dcc4","label":[1.85,1.7],"pts":[[0.27,0.39],[4.30,0.39],[4.30,2.71],[3.40,2.71],[3.40,2.90],[0.27,2.90]]},
+ {"name":"Baño 1","m2":"4,09 m²","fill":"#d9c6a8","label":[5.18,1.75],"pts":[[4.41,0.39],[5.94,0.39],[5.94,2.71],[4.41,2.71]]},
+ {"name":"Dormitorio 2","m2":"10,07 m²","fill":"#e8dcc4","label":[1.8,4.85],"pts":[[0.27,2.98],[3.33,2.98],[3.33,6.26],[0.27,6.26]]},
+ {"name":"Distribuidor","m2":"2,44 m²","fill":"#efe3cb","label":[3.85,4.6],"pts":[[3.40,2.71],[4.30,2.71],[4.30,6.34],[3.40,6.34]]},
+ {"name":"Baño 2","m2":"4,04 m²","fill":"#d9c6a8","label":[5.1,4.95],"pts":[[4.41,3.34],[5.94,3.34],[5.94,5.89],[4.41,5.89]]},
+ {"name":"Terraza cubierta","m2":"3,57 m²","fill":"#dde3d2","label":[0.5,7.9],"pts":[[0.02,6.34],[0.98,6.34],[0.98,9.37],[0.02,9.37]]},
+ {"name":"Salón-comedor","m2":"21,22 m²","fill":"#e8dcc4","label":[3.7,8.1],"pts":[[1.23,6.34],[4.30,6.34],[4.30,5.99],[6.11,5.99],[6.11,11.41],[5.20,11.41],[5.20,9.37],[1.23,9.37]]},
+ {"name":"Tendedero","m2":"1,64 m²","fill":"#dde3d2","label":[0.5,10.45],"pts":[[0.02,9.37],[0.98,9.37],[0.98,11.41],[0.02,11.41]]},
+ {"name":"Cocina","m2":"5,00 m²","fill":"#efe0c2","label":[3.35,10.35],"pts":[[1.23,9.37],[5.20,9.37],[5.20,11.41],[1.23,11.41]]}
+],
+"walls":[
+ [0.02,0.14,6.13,0.25],[5.94,0.39,0.21,5.50],[6.11,5.89,0.18,4.01],
+ [0.02,11.41,6.27,0.21],[0.02,0.39,0.25,0.26],
+ [0.98,8.90,0.25,0.47],[0.98,9.37,0.25,0.55],[0.98,10.79,0.25,0.62],
+ [0.00,6.34,0.08,5.07],
+ [0.27,2.90,3.13,0.08],[3.33,2.98,0.07,2.02],
+ [4.30,0.39,0.11,1.55],[4.30,3.34,0.11,0.60],[4.30,4.75,0.11,1.14],
+ [4.30,5.89,1.81,0.10],[1.30,6.26,2.03,0.08],[0.98,9.30,2.60,0.07]
+],
+"pillars":[
+ [0.02,0.14,0.25,0.51],[5.94,0.14,0.21,0.60],[0.02,2.40,0.25,1.04],
+ [0.02,4.61,0.25,1.51],[0.27,5.68,1.03,0.58],[3.33,5.68,0.12,0.66],
+ [3.58,2.45,0.72,0.26],[0.98,6.34,0.25,0.56],[0.98,9.70,0.48,0.45],
+ [4.30,2.71,1.85,0.63],[5.81,4.72,0.48,1.26],[5.97,10.83,0.32,0.79],
+ [0.02,11.00,0.20,0.62]
+],
+"wardrobes":[
+ {"x":3.58,"z":0.39,"w":0.72,"d":2.06,"doors":3,"front":"west"},
+ {"x":1.30,"z":5.68,"w":2.03,"d":0.58,"doors":4,"front":"north"}
+],
+"glazing":[
+ [0.02,0.65,0.25,1.75],[0.02,3.44,0.25,1.17],[0.98,6.90,0.25,2.00]
+]}
+</script>
+<script>
+(function(){
+  var G=JSON.parse(document.getElementById('geo-data').textContent);
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox','-0.25 -0.25 6.85 12.15');
+  function el(n,at){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e;}
+  G.rooms.forEach(function(r){
+    el('polygon',{points:r.pts.map(function(p){return p.join(',');}).join(' '),fill:r.fill,stroke:'#c9b995','stroke-width':0.02});
+  });
+  G.glazing.forEach(function(g){el('rect',{x:g[0],y:g[1],width:g[2],height:g[3],fill:'#bcd6e2'});});
+  G.walls.forEach(function(w){el('rect',{x:w[0],y:w[1],width:w[2],height:w[3],fill:'#1b2340'});});
+  G.pillars.forEach(function(w){el('rect',{x:w[0],y:w[1],width:w[2],height:w[3],fill:'#46538a'});});
+  G.wardrobes.forEach(function(w){
+    el('rect',{x:w.x,y:w.z,width:w.w,height:w.d,fill:'#d8b98a',stroke:'#a87f52','stroke-width':0.03});
+    for(var i=1;i<w.doors;i++){
+      if(w.front==='west')el('line',{x1:w.x,y1:w.z+w.d*i/w.doors,x2:w.x+w.w,y2:w.z+w.d*i/w.doors,stroke:'#a87f52','stroke-width':0.025});
+      else el('line',{x1:w.x+w.w*i/w.doors,y1:w.z,x2:w.x+w.w*i/w.doors,y2:w.z+w.d,stroke:'#a87f52','stroke-width':0.025});
+    }
+  });
+  G.rooms.forEach(function(r){
+    var small=(r.name==='Terraza cubierta'||r.name==='Tendedero'||r.name==='Distribuidor');
+    var t=el('text',{x:r.label[0],y:r.label[1],'text-anchor':'middle','font-size':small?0.24:0.30,'font-weight':600});
+    if(small){r.name.split(' ').forEach(function(wd,i){var ts=document.createElementNS(NS,'tspan');ts.setAttribute('x',r.label[0]);ts.setAttribute('dy',i?0.30:0);ts.textContent=wd;t.appendChild(ts);});}
+    else t.textContent=r.name;
+    var t2=el('text',{x:r.label[0],y:r.label[1]+(small?0.64:0.34),'text-anchor':'middle','font-size':0.24,fill:'#6f6a5f'});
+    t2.textContent=r.m2;
+  });
+  var te=el('text',{x:5.66,y:10.35,'text-anchor':'middle','font-size':0.26,'font-weight':600});
+  te.textContent='Entrada';
+  document.getElementById('plan2d').appendChild(svg);
+})();
+</script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -213,7 +267,7 @@ try {
   scene.background = new THREE.Color(0xeaf0f2);
   scene.fog = new THREE.Fog(0xeaf0f2, 34, 70);
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 120);
-  camera.position.set(11, 11, 15);
+  camera.position.set(10, 10, 13.5);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
@@ -223,17 +277,20 @@ try {
   controls.enableDamping = true;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.minDistance = 3; controls.maxDistance = 34;
-  controls.target.set(3.3, 0, 6.6);
+  controls.target.set(3.15, 0, 5.8);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cdb8, 1.2));
   const sun = new THREE.DirectionalLight(0xfff2dd, 2.1);
   sun.position.set(-8, 14, 4); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.left = -12; sun.shadow.camera.right = 12;
-  sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -4;
+  sun.shadow.camera.top = 13; sun.shadow.camera.bottom = -3;
   scene.add(sun);
 
-  // Coordenadas en metros según el plano comercial: x oeste→este, z norte→sur.
-  // Interior x 1,1–6,7; franja exterior oeste x 0–1,1 solo en la mitad sur.
+  // Geometría medida sobre el plano comercial (x oeste→este, z norte→sur,
+  // en metros). Una única fuente de datos (#geo-data) alimenta la maqueta
+  // y el plano 2D: contorno con retranqueos, pilares, bloque macizo entre
+  // baños y estancias con su forma real, no rectángulos perfectos.
+  const GEO = JSON.parse(document.getElementById('geo-data').textContent);
   const home = new THREE.Group(); scene.add(home);
   const mat = (c, r = 0.88) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0.02 });
   function box(x, z, w, d, h, color, y = 0, parent = home) {
@@ -246,130 +303,104 @@ try {
     m.position.set(x, y + h / 2, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
   }
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), mat(0xdfe5d8, 1));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(3.3, -0.03, 6.6);
+  ground.rotation.x = -Math.PI / 2; ground.position.set(3.15, -0.03, 5.8);
   ground.receiveShadow = true; scene.add(ground);
 
-  // Suelos por estancia (rectángulos del plano)
-  const WOOD = 0xd9bd93, BATH = 0xcbb59b, EXT = 0xcfd4d2;
-  box(1.1, 0, 3.85, 3.15, 0.06, WOOD);            // Dormitorio 1
-  box(4.95, 0, 1.75, 2.35, 0.06, BATH);          // Baño 1
-  box(1.1, 3.25, 3.25, 3.1, 0.06, WOOD);         // Dormitorio 2
-  box(4.35, 2.35, 0.9, 4.65, 0.06, WOOD);        // Distribuidor
-  box(5.25, 3.55, 1.45, 2.8, 0.06, BATH);        // Baño 2
-  box(1.1, 6.95, 5.6, 4.15, 0.06, WOOD);         // Salón-comedor
-  box(1.1, 11.1, 5.6, 2.1, 0.06, 0xe2cda6);      // Cocina + entrada
-  box(0, 7.0, 1.1, 3.3, 0.06, EXT);              // Terraza cubierta
-  box(0, 10.3, 1.1, 2.9, 0.06, EXT);             // Tendedero
+  // Suelos con la forma real de cada estancia (polígonos del plano)
+  GEO.rooms.forEach(r => {
+    const shape = new THREE.Shape();
+    r.pts.forEach(([x, z], i) => i ? shape.lineTo(x, -z) : shape.moveTo(x, -z));
+    shape.closePath();
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(shape),
+      mat(parseInt(r.fill.slice(1), 16), 0.95));
+    m.rotation.x = -Math.PI / 2; m.position.y = 0.06;
+    m.receiveShadow = true; home.add(m);
+  });
 
-  // Paredes: segmentos con huecos; altura conmutable
+  // Paredes: altura conmutable. Pilares y bloque de instalaciones:
+  // elementos estructurales a altura completa, siempre legibles.
   const walls = [];
   const wallMat = mat(0xf6f1e7, 0.95);
-  function wall(x, z, w, d) {
+  GEO.walls.forEach(([x, z, w, d]) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, 1, d), wallMat);
     m.position.set(x + w / 2, 0.5, z + d / 2);
-    m.castShadow = true; m.receiveShadow = true; home.add(m); walls.push(m); return m;
-  }
-  const T = 0.12;
-  // Perímetro norte y este
-  wall(1.1, -T, 5.6, T); wall(6.7, 0, T, 11.55); wall(6.7, 12.45, T, 0.75);
-  // Perímetro sur (cocina)
-  wall(1.1, 13.2, 5.6, T);
-  // Oeste zona noche con ventanas (huecos con cristal abajo)
-  wall(1.1 - T, 0, T, 0.7); wall(1.1 - T, 2.3, T, 1.65);
-  wall(1.1 - T, 5.35, T, 1.6);
-  // Oeste salón: corredera a terraza z 7,5–9,3; resto muro
-  wall(1.1 - T, 6.95, T, 0.55); wall(1.1 - T, 9.3, T, 1.8);
-  // Oeste cocina: puerta a tendedero z 11,7–12,5
-  wall(1.1 - T, 11.1, T, 0.6); wall(1.1 - T, 12.5, T, 0.7);
-  // Barandilla franja exterior
-  wall(-T, 7.0, T, 6.2); wall(0, 13.2, 1.1, T);
-  // Tabiques interiores
-  wall(1.1, 3.15, 3.25, 0.1);                    // D1 / D2
-  wall(4.35, 3.25, 0.1, 2.15); wall(4.35, 6.15, 0.1, 0.2); // D2 / distribuidor (puerta)
-  wall(4.95, 0, 0.1, 1.55);                      // D1 / baño 1 (puerta al sur)
-  wall(4.95, 2.35, 1.75, 0.1);                   // baño 1 sur
-  wall(5.25, 3.45, 1.45, 0.1);                   // baño 2 norte
-  wall(5.25, 3.55, 0.1, 0.75); wall(5.25, 5.1, 0.1, 1.25); // baño 2 oeste (puerta)
-  wall(5.25, 6.35, 1.45, 0.1);                   // baño 2 / salón
-  wall(1.1, 6.35, 0.35, 0.1);                    // D2 sur, tramo oeste del armario empotrado
-  // El resto del frente sur del D2 es el armario empotrado (mobiliario, no tabique)
-  wall(1.1, 11.1, 2.5, 0.1);                     // tabique TV salón/cocina
+    m.castShadow = true; m.receiveShadow = true; home.add(m); walls.push(m);
+  });
+  const pillarMat = mat(0xe0d4bd, 0.92);
+  GEO.pillars.forEach(([x, z, w, d]) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 2.55, d), pillarMat);
+    m.position.set(x + w / 2, 1.275, z + d / 2);
+    m.castShadow = true; m.receiveShadow = true; home.add(m);
+    box(x - 0.015, z - 0.015, w + 0.03, d + 0.03, 0.05, 0xcbb995, 2.55);
+  });
 
   const glass = new THREE.MeshStandardMaterial({ color: 0xbcd6e2, transparent: true, opacity: 0.35, roughness: 0.15 });
   function glazing(x, z, w, d, h = 1.5, y = 0.75) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), glass);
     m.position.set(x + w / 2, y + h / 2, z + d / 2); home.add(m); return m;
   }
-  glazing(1.1 - T, 0.7, T, 1.6);       // ventana D1 oeste
-  glazing(1.1 - T, 3.95, T, 1.4);      // ventana D2 oeste
-  glazing(1.1 - T, 7.5, T, 1.8, 2.1, 0.1); // corredera salón-terraza
-  glazing(6.7, 0.5, T, 0.7, 0.9, 1.4); // ventana baño 1 este
-  glazing(6.7, 4.2, T, 0.7, 0.9, 1.4); // ventana baño 2 este
+  GEO.glazing.forEach(([x, z, w, d], i) =>
+    glazing(x, z, w, d, i === 2 ? 2.1 : 1.5, i === 2 ? 0.1 : 0.75));
+  glazing(0.0, 6.34, 0.06, 5.07, 1.05, 0.45); // cerramiento franja exterior
 
   // Mobiliario según el plano
   const WHITE = 0xfbfaf7, OAK = 0xb98d5f, FABRIC = 0xe7ddcb, OLIVE = 0x7a8450, TERRA = 0xc06b4a;
-  // Armarios empotrados: mobiliario con frente de puertas, no tabiques.
-  // En el plano son bloques blancos de línea fina; aquí, roble claro con
-  // divisiones y tiradores para que se lean como mueble a cualquier altura
-  // de pared. Altura 2,4 m, independiente del conmutador de paredes.
+  // Armarios empotrados: mobiliario con frente de puertas, rodeados por
+  // los pilares que marca el plano; altura 2,4 m independiente de paredes.
   const WARD_BODY = 0xa87f52, WARD_DOOR = 0xd8b98a, BRONZE = 0x6e5a3e;
   function wardrobe(x, z, w, d, doors, front) {
-    // front: 'west' (puertas mirando al oeste) o 'north' (mirando al norte)
     box(x, z, w, d, 2.4, WARD_BODY);
-    box(x - 0.02, z - 0.02, w + 0.04, d + 0.04, 0.06, WARD_BODY, 2.4); // cornisa
+    box(x - 0.02, z - 0.02, w + 0.04, d + 0.04, 0.06, WARD_BODY, 2.4);
     const gap = 0.025, inset = 0.06;
     for (let i = 0; i < doors; i++) {
       if (front === 'west') {
         const dz = (d - gap * (doors + 1)) / doors;
         const zz = z + gap + i * (dz + gap);
         box(x - 0.035, zz, 0.035, dz, 2.4 - inset * 2, WARD_DOOR, inset);
-        box(x - 0.075, zz + dz - 0.09, 0.03, 0.035, 0.42, BRONZE, 1.0); // tirador
+        box(x - 0.075, zz + dz - 0.09, 0.03, 0.035, 0.42, BRONZE, 1.0);
       } else {
         const dx = (w - gap * (doors + 1)) / doors;
         const xx = x + gap + i * (dx + gap);
         box(xx, z - 0.035, dx, 0.035, 2.4 - inset * 2, WARD_DOOR, inset);
-        box(xx + dx - 0.09, z - 0.075, 0.035, 0.03, 0.42, BRONZE, 1.0); // tirador
+        box(xx + dx - 0.09, z - 0.075, 0.035, 0.03, 0.42, BRONZE, 1.0);
       }
     }
   }
-  // Dormitorio 1: cama contra pared norte, mesillas, armario empotrado al
-  // este pegado al tabique del baño 1, franja norte (puertas al oeste)
-  box(2.15, 0.25, 1.6, 2.0, 0.45, WHITE); box(2.15, 0.25, 1.6, 0.55, 0.55, FABRIC);
-  box(1.65, 0.25, 0.4, 0.4, 0.45, OAK); box(3.85, 0.25, 0.4, 0.4, 0.45, OAK);
-  wardrobe(4.45, 0.1, 0.5, 1.9, 3, 'west');
-  // Dormitorio 2: dos camas individuales al norte, armario empotrado en la
-  // pared sur, cuerpo entre D2 y salón con puertas mirando al norte (al D2)
-  box(1.35, 3.45, 0.95, 2.0, 0.45, WHITE); box(3.05, 3.45, 0.95, 2.0, 0.45, WHITE);
-  box(2.42, 3.45, 0.45, 0.4, 0.45, OAK);
-  wardrobe(1.45, 6.4, 2.85, 0.52, 4, 'north');
-  // Baño 1: ducha/bañera norte, WC y lavabo este
-  box(5.1, 0.12, 1.45, 0.8, 0.55, WHITE);
-  cyl(6.32, 1.25, 0.21, 0.42, WHITE); box(5.95, 1.62, 0.62, 0.55, 0.85, WHITE);
-  // Baño 2: bañera norte, lavabo este, WC sureste
-  box(5.4, 3.68, 1.18, 0.72, 0.55, WHITE);
-  box(6.05, 4.65, 0.55, 0.6, 0.85, WHITE); cyl(6.32, 5.85, 0.21, 0.42, WHITE);
-  // Salón: sofá noroeste mirando al sur (tabique TV), mesa centro, comedor noreste
-  box(1.55, 7.25, 2.2, 0.95, 0.75, FABRIC); box(1.55, 7.25, 2.2, 0.25, 0.95, FABRIC);
-  box(1.8, 7.55, 0.45, 0.45, 0.18, OLIVE, 0.62); box(3.05, 7.55, 0.45, 0.45, 0.18, TERRA, 0.62);
-  box(2.05, 8.75, 1.2, 0.65, 0.38, OAK);
-  box(1.7, 10.82, 1.6, 0.08, 0.95, 0x2c2a26, 0.55); // tele sobre tabique TV
-  box(5.35, 7.55, 0.95, 1.5, 0.74, OAK);
-  [[5.05,7.8],[5.05,8.55],[6.38,7.8],[6.38,8.55]].forEach(([x,z]) => box(x, z, 0.24, 0.42, 0.46, FABRIC));
-  // Cocina: encimera corrida sur, nevera NO; entrada este libre
-  box(1.25, 12.55, 3.9, 0.62, 0.92, 0xe9e2d2); box(1.25, 12.55, 3.9, 0.62, 0.05, 0x8a8f8c, 0.92);
-  box(1.55, 12.68, 0.55, 0.4, 0.04, 0x555b58, 0.97); // fregadero
-  box(3.15, 12.66, 0.58, 0.45, 0.03, 0x222222, 0.97); // inducción
-  box(1.25, 11.25, 0.75, 0.7, 1.9, 0xd7dbd8); // nevera NV
-  // Terraza y tendedero
-  box(0.18, 7.6, 0.62, 0.62, 0.72, FABRIC); box(0.18, 8.7, 0.62, 0.62, 0.72, FABRIC);
-  cyl(0.55, 8.45, 0.26, 0.5, OAK);
-  box(0.15, 11.2, 0.8, 0.08, 1.1, 0xb9c0bd, 0.5);
+  GEO.wardrobes.forEach(w => wardrobe(w.x, w.z, w.w, w.d, w.doors, w.front));
+  // Dormitorio 1: cama al norte entre mesillas, paso al este hacia el baño 1
+  box(1.55, 0.45, 1.6, 2.0, 0.45, WHITE); box(1.55, 0.45, 1.6, 0.55, 0.55, FABRIC);
+  box(1.05, 0.45, 0.4, 0.4, 0.45, OAK); box(3.25, 0.45, 0.4, 0.4, 0.45, OAK);
+  // Dormitorio 2: dos camas individuales al norte, paso sur ante el armario
+  box(0.55, 3.05, 0.95, 1.95, 0.45, WHITE); box(2.25, 3.05, 0.95, 1.95, 0.45, WHITE);
+  box(1.58, 3.05, 0.45, 0.4, 0.45, OAK);
+  // Baño 1: bañera norte, WC y lavabo este
+  box(4.55, 0.48, 1.3, 0.75, 0.55, WHITE);
+  cyl(5.65, 1.55, 0.21, 0.42, WHITE); box(5.35, 1.95, 0.55, 0.6, 0.85, WHITE);
+  // Baño 2: bañera norte contra el bloque, lavabo este, WC sureste
+  box(4.55, 3.45, 1.25, 0.7, 0.55, WHITE);
+  box(5.3, 4.35, 0.5, 0.55, 0.85, WHITE); cyl(5.55, 5.45, 0.21, 0.42, WHITE);
+  // Salón: sofá noroeste mirando al tabique de la tele, comedor noreste
+  box(1.45, 6.65, 2.1, 0.9, 0.75, FABRIC); box(1.45, 6.65, 2.1, 0.25, 0.95, FABRIC);
+  box(1.7, 6.95, 0.45, 0.45, 0.18, OLIVE, 0.62); box(2.9, 6.95, 0.45, 0.45, 0.18, TERRA, 0.62);
+  box(1.85, 7.85, 1.15, 0.6, 0.38, OAK);
+  box(2.0, 9.18, 1.4, 0.08, 0.85, 0x2c2a26, 0.6); // tele sobre el tabique
+  box(4.65, 6.85, 0.95, 1.45, 0.74, OAK);
+  [[4.38,7.1],[4.38,7.85],[5.66,7.1],[5.66,7.85]].forEach(([x,z]) => box(x, z, 0.24, 0.42, 0.46, FABRIC));
+  // Cocina: encimera corrida sur, nevera al noroeste, entrada este libre
+  box(1.23, 10.85, 3.97, 0.56, 0.92, 0xe9e2d2); box(1.23, 10.85, 3.97, 0.56, 0.05, 0x8a8f8c, 0.92);
+  box(1.85, 10.93, 0.55, 0.4, 0.04, 0x555b58, 0.97);
+  box(3.05, 10.92, 0.58, 0.45, 0.03, 0x222222, 0.97);
+  box(1.30, 9.45, 0.72, 0.68, 1.9, 0xd7dbd8); // nevera NV
+  // Terraza estrecha y tendedero
+  box(0.17, 7.0, 0.62, 0.62, 0.72, FABRIC); box(0.17, 8.35, 0.62, 0.62, 0.72, FABRIC);
+  cyl(0.48, 7.98, 0.24, 0.5, OAK);
+  box(0.15, 10.2, 0.7, 0.08, 1.1, 0xb9c0bd, 0.5);
 
   // Cocina premium: península al este de la nevera, taburetes al sur
   const premium = new THREE.Group(); premium.visible = false; home.add(premium);
-  box(2.0, 11.25, 1.7, 0.62, 0.92, 0xe9e2d2, 0, premium);
-  box(2.0, 11.25, 1.7, 0.62, 0.05, 0x8a8f8c, 0.92, premium);
-  [2.45, 3.25].forEach(x => { cyl(x, 12.15, 0.19, 0.68, OAK, 0, premium); });
+  box(2.02, 9.45, 1.65, 0.62, 0.92, 0xe9e2d2, 0, premium);
+  box(2.02, 9.45, 1.65, 0.62, 0.05, 0x8a8f8c, 0.92, premium);
+  [2.45, 3.25].forEach(x => { cyl(x, 10.38, 0.19, 0.68, OAK, 0, premium); });
 
   // Etiquetas
   function label(text, x, z, y = 1.55) {
@@ -382,21 +413,17 @@ try {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
     sp.scale.set(1.9, 0.48, 1); sp.position.set(x, y, z); home.add(sp);
   }
-  label('Dormitorio 1', 2.9, 1.7); label('Baño 1', 5.85, 1.5);
-  label('Dormitorio 2', 2.7, 5.6); label('Baño 2', 6.0, 5.2);
-  label('Distribuidor', 4.8, 4.6, 1.35);
-  label('Salón-comedor', 3.9, 9.2); label('Cocina', 3.1, 12.0);
-  label('Terraza', 0.55, 8.6, 1.35); label('Tendedero', 0.55, 11.9, 1.35);
-  label('Entrada', 6.0, 11.9, 1.35);
+  GEO.rooms.forEach(r => label(r.name, r.label[0], r.label[1], 1.55));
+  label('Entrada', 5.66, 10.35, 1.35);
 
   function setWallHeight(h) { walls.forEach(w => { w.scale.y = h; w.position.y = h / 2; }); }
   setWallHeight(1.15);
 
   const views = {
-    general: { pos: [11, 11, 15], tgt: [3.3, 0, 6.6] },
-    cenital: { pos: [3.3, 19, 6.65], tgt: [3.3, 0, 6.6] },
-    salon: { pos: [7.6, 4.6, 13.6], tgt: [3.4, 0.4, 9.0] },
-    dormitorio: { pos: [7.4, 4.4, 5.4], tgt: [2.8, 0.4, 1.5] }
+    general: { pos: [10, 10, 13.5], tgt: [3.15, 0, 5.8] },
+    cenital: { pos: [3.15, 17, 5.85], tgt: [3.15, 0, 5.8] },
+    salon: { pos: [7.4, 4.4, 12.4], tgt: [3.4, 0.4, 8.2] },
+    dormitorio: { pos: [6.9, 4.2, 5.0], tgt: [2.2, 0.4, 1.4] }
   };
   let anim = null;
   function goView(name) {
