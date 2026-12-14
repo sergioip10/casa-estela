@@ -26,15 +26,16 @@ h2{font-size:1.45rem;margin:.2rem 0 .8rem}
 .card p{margin:.35rem 0;color:var(--muted);font-size:.94rem}
 .tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 /* Plano esquemático */
-.plan{display:grid;gap:.5rem;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(4.2rem,auto)}
+.plan{display:grid;gap:.4rem;grid-template-columns:1fr 2.2fr 1fr 1.2fr;grid-template-rows:repeat(6,minmax(3.4rem,auto))}
 .room{border:1.5px solid var(--line);border-radius:12px;padding:.55rem;background:var(--card);font-size:.82rem}
 .room b{display:block;font-size:.9rem}
 .room span{color:var(--muted)}
-.r-salon{grid-column:1/5;grid-row:1/3;background:#f1ead9}
-.r-cocina{grid-column:5/7}
-.r-terraza{grid-column:5/7;background:#e9efe0}
-.r-d1{grid-column:1/4}.r-d2{grid-column:4/7}
-.r-b1{grid-column:1/3}.r-b2{grid-column:3/5}.r-dist{grid-column:5/7}
+.r-d1{grid-column:2/4;grid-row:1;background:#f1ead9}.r-b1{grid-column:4;grid-row:1}
+.r-d2{grid-column:2/3;grid-row:2/4}.r-dist{grid-column:3;grid-row:2/5}.r-b2{grid-column:4;grid-row:2/4}
+.r-terraza{grid-column:1;grid-row:4/6;background:#e9efe0}
+.r-salon{grid-column:2/5;grid-row:4/6;background:#f1ead9}
+.r-tendedero{grid-column:1;grid-row:6;background:#e9efe0}
+.r-cocina{grid-column:2/4;grid-row:6}.r-entrada{grid-column:4;grid-row:6}
 .note{font-size:.85rem;color:var(--muted)}
 /* Propuestas */
 .prop{border-top:6px solid var(--accent)}
@@ -78,7 +79,7 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
 
 <section id="maqueta">
   <h2>Maqueta 3D de la vivienda</h2>
-  <p class="lead">Modelo a escala aproximada desde las superficies del plano comercial. Arrastra con un dedo o el ratón para girar, pellizca o usa la rueda para acercar, y prueba las vistas y la cocina premium.</p>
+  <p class="lead">Distribución rehecha siguiendo el plano comercial de la vivienda: zona de noche al norte, salón y cocina abierta al sur, terraza y tendedero en la franja oeste y entrada por el sureste. Medidas aproximadas escaladas desde las superficies del plano. Arrastra con un dedo o el ratón para girar, pellizca o usa la rueda para acercar, y prueba las vistas y la cocina premium.</p>
   <div class="v3d-bar" role="group" aria-label="Vistas de la maqueta">
     <button type="button" data-view="general">Vista general</button>
     <button type="button" data-view="cenital">Cenital</button>
@@ -90,21 +91,23 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
   <div id="visor3d" aria-label="Maqueta tridimensional interactiva de la vivienda">
     <div class="v3d-msg" id="v3d-msg">Cargando maqueta 3D…</div>
   </div>
-  <p class="note">Distribución esquemática: las superficies por estancia son las del plano; la geometría exacta, los huecos y el mobiliario son orientativos y habrá que confirmarlos en obra.</p>
+  <p class="note">La geometría sigue la distribución del plano comercial (posición de estancias, accesos y huecos), con medidas aproximadas escaladas desde las superficies; habrá que confirmarlas en obra.</p>
 </section>
 
 <section id="plano">
   <h2>Plano esquemático</h2>
-  <p class="lead">Distribución orientativa a partir del plano comercial; las medidas son aproximadas y habrá que confirmarlas en obra.</p>
-  <div class="plan" aria-label="Plano esquemático de la vivienda">
-    <div class="room r-salon"><b>Salón-comedor</b><span>21,22 m² · el corazón de la casa</span></div>
-    <div class="room r-cocina"><b>Cocina</b><span>5,00 m² · opción premium con península</span></div>
-    <div class="room r-terraza"><b>Terraza cubierta</b><span>3,57 m² + tendedero 1,64 m²</span></div>
-    <div class="room r-d1"><b>Dormitorio principal</b><span>11,95 m²</span></div>
-    <div class="room r-d2"><b>Dormitorio 2</b><span>10,07 m² · despacho e invitados</span></div>
-    <div class="room r-b1"><b>Baño 1</b><span>4,09 m² · ducha</span></div>
-    <div class="room r-b2"><b>Baño 2</b><span>4,04 m²</span></div>
+  <p class="lead">Planta alargada norte-sur como en el plano: dormitorios y baños al norte y centro, salón-comedor y cocina abierta al sur, terraza cubierta y tendedero en la franja oeste y entrada por el sureste. Medidas aproximadas.</p>
+  <div class="plan" aria-label="Plano esquemático de la vivienda según el plano comercial">
+    <div class="room r-d1"><b>Dormitorio 1</b><span>11,95 m² · noroeste</span></div>
+    <div class="room r-b1"><b>Baño 1</b><span>4,09 m² · noreste</span></div>
+    <div class="room r-d2"><b>Dormitorio 2</b><span>10,07 m² · oeste</span></div>
     <div class="room r-dist"><b>Distribuidor</b><span>2,44 m²</span></div>
+    <div class="room r-b2"><b>Baño 2</b><span>4,04 m² · este</span></div>
+    <div class="room r-terraza"><b>Terraza cubierta</b><span>3,57 m² · franja oeste</span></div>
+    <div class="room r-salon"><b>Salón-comedor</b><span>21,22 m² · centro-sur, corredera a terraza</span></div>
+    <div class="room r-tendedero"><b>Tendedero</b><span>1,64 m²</span></div>
+    <div class="room r-cocina"><b>Cocina</b><span>5,00 m² · abierta, encimera al sur</span></div>
+    <div class="room r-entrada"><b>Entrada</b><span>sureste</span></div>
   </div>
   <p class="note">Calidades previstas: tarima vinílica imitación madera, cocina con inducción, horno, microondas y encimera de cuarzo, armarios empotrados, aire acondicionado frío-calor por conductos, agua caliente por aerotermia y doble acristalamiento. Zonas comunes con piscina, solárium, jardín y zona infantil.</p>
 </section>
@@ -113,7 +116,7 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
   <h2>Estancias</h2>
   <div class="grid">
     <article class="card"><span class="tag">Día a día</span><h3>Salón-comedor</h3><div class="m2">21,22 m²</div><p>Sofá cómodo, mesa para comer a diario y con amigos, y tele a buena distancia. Es la estancia que manda: aquí va la mayor parte del presupuesto.</p></article>
-    <article class="card"><span class="tag">Decisión abierta</span><h3>Cocina</h3><div class="m2">5,00 m²</div><p>Estándar cerrada o premium abierta con península. La premium gana luz y vida social; a cambio, el paso junto a la península queda estrecho (unos 55 cm).</p></article>
+    <article class="card"><span class="tag">Decisión abierta</span><h3>Cocina</h3><div class="m2">5,00 m²</div><p>En el plano ya es abierta al salón, separada solo por el tabique de la tele; la opción premium añade península junto a la nevera. A cambio, el paso entre península y encimera queda estrecho (unos 55 cm con taburetes).</p></article>
     <article class="card"><span class="tag">Descanso</span><h3>Dormitorio principal</h3><div class="m2">11,95 m²</div><p>Cama de 160 si cabe con holgura o de 150 con rincón de lectura. Armario empotrado ya incluido.</p></article>
     <article class="card"><span class="tag">Polivalente</span><h3>Dormitorio 2</h3><div class="m2">10,07 m²</div><p>Despacho para teletrabajar y, a la vez, cuarto de invitados con sofá cama. La pieza que más cambia según la propuesta.</p></article>
     <article class="card"><span class="tag">2 baños</span><h3>Baños</h3><div class="m2">4,09 + 4,04 m²</div><p>Gres porcelánico, ducha con mampara en el principal. Poco que comprar: espejo, almacenaje y textiles en el color de acento.</p></article>
@@ -130,12 +133,12 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
       <div class="swatches"><span class="sw" style="background:#f5efe3"></span><span class="sw" style="background:#c9a87c"></span><span class="sw" style="background:#7a8450"></span></div>
       <p>Salón según el plano, cocina estándar y dormitorio 2 como despacho con sofá cama.</p>
       <ul class="pros"><li>La más práctica para la rutina entre semana</li><li>Teletrabajo resuelto sin invadir el salón</li><li>Sin obra ni sobrecoste de cocina premium</li></ul>
-      <ul class="cons"><li>Menos lucida cuando vienen amigos a comer</li><li>Cocina cerrada, menos luz en el salón</li></ul>
+      <ul class="cons"><li>Menos lucida cuando vienen amigos a comer</li><li>Sin península: menos superficie de trabajo y de barra</li></ul>
     </article>
     <article class="card prop terra">
       <span class="tag">Acento terracota</span><h3>2 · Social, comidas con amigos</h3>
       <div class="swatches"><span class="sw" style="background:#f5efe3"></span><span class="sw" style="background:#c9a87c"></span><span class="sw" style="background:#c06b4a"></span></div>
-      <p>Cocina premium abierta con península, mesa para seis y dormitorio 2 como cuarto de invitados.</p>
+      <p>Cocina premium con península, mesa para seis y dormitorio 2 como cuarto de invitados.</p>
       <ul class="pros"><li>La casa se abre: cocinar y estar con gente a la vez</li><li>Invitados cómodos con cama de verdad</li><li>Más sensación de amplitud en 58 m²</li></ul>
       <ul class="cons"><li>Paso estrecho junto a la península</li><li>Olores y ruido de cocina en el salón</li><li>Despacho a reubicar</li></ul>
     </article>
@@ -207,267 +210,204 @@ const msg = document.getElementById('v3d-msg');
 try {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xeaf0f2);
-  scene.fog = new THREE.Fog(0xeaf0f2, 30, 60);
-
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  camera.position.set(9.5, 9, 11);
-
+  scene.fog = new THREE.Fog(0xeaf0f2, 34, 70);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 120);
+  camera.position.set(11, 11, 15);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   wrap.appendChild(renderer.domElement);
-
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 0.4, 0);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
   controls.maxPolarAngle = Math.PI * 0.49;
-  controls.minDistance = 3;
-  controls.maxDistance = 30;
-
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cdb8, 1.15));
-  const sun = new THREE.DirectionalLight(0xfff2dd, 2.2);
-  sun.position.set(8, 14, 6);
-  sun.castShadow = true;
+  controls.minDistance = 3; controls.maxDistance = 34;
+  controls.target.set(3.3, 0, 6.6);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cdb8, 1.2));
+  const sun = new THREE.DirectionalLight(0xfff2dd, 2.1);
+  sun.position.set(-8, 14, 4); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.camera.left = -9; sun.shadow.camera.right = 9;
-  sun.shadow.camera.top = 9; sun.shadow.camera.bottom = -9;
+  sun.shadow.camera.left = -12; sun.shadow.camera.right = 12;
+  sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -4;
   scene.add(sun);
 
-  // Coordenadas en metros; origen desplazado al centro de la vivienda.
-  const OX = -4.81, OZ = -3.38;
-  const home = new THREE.Group();
-  scene.add(home);
-
-  const mat = (c, r = 0.85) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0.02 });
-  function box(x, z, w, d, h, color, opts = {}) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), opts.material || mat(color, opts.rough));
-    m.position.set(x + w / 2 + OX, (opts.y || 0) + h / 2, z + d / 2 + OZ);
-    m.castShadow = opts.shadow !== false;
-    m.receiveShadow = true;
-    (opts.group || home).add(m);
-    return m;
+  // Coordenadas en metros según el plano comercial: x oeste→este, z norte→sur.
+  // Interior x 1,1–6,7; franja exterior oeste x 0–1,1 solo en la mitad sur.
+  const home = new THREE.Group(); scene.add(home);
+  const mat = (c, r = 0.88) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0.02 });
+  function box(x, z, w, d, h, color, y = 0, parent = home) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
+    m.position.set(x + w / 2, y + h / 2, z + d / 2);
+    m.castShadow = h > 0.25; m.receiveShadow = true; parent.add(m); return m;
   }
-  function cyl(x, z, r, h, color, opts = {}) {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 24), opts.material || mat(color, opts.rough));
-    m.position.set(x + OX, (opts.y || 0) + h / 2, z + OZ);
-    m.castShadow = opts.shadow !== false;
-    m.receiveShadow = true;
-    (opts.group || home).add(m);
-    return m;
+  function cyl(x, z, r, h, color, y = 0, parent = home) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 20), mat(color));
+    m.position.set(x, y + h / 2, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
   }
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), mat(0xdfe5d8, 1));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(3.3, -0.03, 6.6);
+  ground.receiveShadow = true; scene.add(ground);
 
-  // Suelo exterior y losa
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), mat(0xdfe5d8, 1));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.16; ground.receiveShadow = true;
-  scene.add(ground);
-  box(-0.25, -0.25, 10.12, 7.25, 0.16, 0xcbbfa8, { y: -0.16, shadow: false });
+  // Suelos por estancia (rectángulos del plano)
+  const WOOD = 0xd9bd93, BATH = 0xcbb59b, EXT = 0xcfd4d2;
+  box(1.1, 0, 3.85, 3.15, 0.06, WOOD);            // Dormitorio 1
+  box(4.95, 0, 1.75, 2.35, 0.06, BATH);          // Baño 1
+  box(1.1, 3.25, 3.25, 3.1, 0.06, WOOD);         // Dormitorio 2
+  box(4.35, 2.35, 0.9, 4.65, 0.06, WOOD);        // Distribuidor
+  box(5.25, 3.55, 1.45, 2.8, 0.06, BATH);        // Baño 2
+  box(1.1, 6.95, 5.6, 4.15, 0.06, WOOD);         // Salón-comedor
+  box(1.1, 11.1, 5.6, 2.1, 0.06, 0xe2cda6);      // Cocina + entrada
+  box(0, 7.0, 1.1, 3.3, 0.06, EXT);              // Terraza cubierta
+  box(0, 10.3, 1.1, 2.9, 0.06, EXT);             // Tendedero
 
-  // Suelos por estancia: [x, z, ancho, fondo, color]
-  const floors = [
-    [0, 0, 5.9, 3.6, 0xc9a87c],        // salón-comedor 21,22 m²
-    [5.9, 0, 2.5, 2.0, 0xd9d2c4],      // cocina 5,00 m²
-    [5.9, 2.0, 2.5, 1.43, 0xb9c4a4],   // terraza cubierta 3,57 m²
-    [8.4, 2.0, 1.22, 1.34, 0xcac2b2],  // tendedero 1,64 m²
-    [8.4, 0, 1.22, 2.0, 0xc9a87c],     // distribuidor 2,44 m²
-    [0, 3.6, 3.8, 3.15, 0xc9a87c],     // dormitorio principal 11,95 m²
-    [3.8, 3.6, 3.2, 3.15, 0xc9a87c],   // dormitorio 2 10,07 m²
-    [7.0, 3.6, 2.62, 1.56, 0xcfd8d6],  // baño 1 4,09 m²
-    [7.0, 5.16, 2.62, 1.54, 0xd8d2c6]  // baño 2 4,04 m²
-  ];
-  floors.forEach(f => box(f[0], f[1], f[2], f[3], 0.04, f[4], { y: 0, shadow: false, rough: 0.95 }));
-
-  // Paredes: segmentos [x1, z1, x2, z2]; altura conmutable baja/alta.
+  // Paredes: segmentos con huecos; altura conmutable
   const walls = [];
-  const wallGeo = new THREE.BoxGeometry(1, 1, 1);
-  wallGeo.translate(0, 0.5, 0);
-  const wallMat = mat(0xf5efe3, 0.95);
-  function wall(x1, z1, x2, z2, group) {
-    const len = Math.hypot(x2 - x1, z2 - z1);
-    const m = new THREE.Mesh(wallGeo, wallMat);
-    m.scale.set(len, 1.15, 0.12);
-    m.position.set((x1 + x2) / 2 + OX, 0, (z1 + z2) / 2 + OZ);
-    m.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
-    m.castShadow = true; m.receiveShadow = true;
-    (group || home).add(m);
-    walls.push(m);
-    return m;
+  const wallMat = mat(0xf6f1e7, 0.95);
+  function wall(x, z, w, d) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 1, d), wallMat);
+    m.position.set(x + w / 2, 0.5, z + d / 2);
+    m.castShadow = true; m.receiveShadow = true; home.add(m); walls.push(m); return m;
   }
-  // Perímetro con huecos de ventana y puerta de entrada
-  [[0,0,1,0],[4.9,0,5.9,0],[5.9,0,6.4,0],[7.9,0,8.4,0],[8.4,0,8.85,0],[9.25,0,9.62,0],
-   [9.62,0,9.62,4.0],[9.62,4.5,9.62,5.6],[9.62,6.0,9.62,6.7],
-   [0,6.75,0.8,6.75],[3.0,6.75,4.6,6.75],[6.4,6.75,9.62,6.75],
-   [0,0,0,6.75]].forEach(s => wall(s[0], s[1], s[2], s[3]));
-  // Tabiques interiores con huecos de puerta
-  [[0,3.6,3.2,3.6],[4.0,3.6,6.2,3.6],[7.0,3.6,9.62,3.6],
-   [3.8,3.6,3.8,6.75],[7.0,3.6,7.0,6.7],
-   [7.0,5.16,7.2,5.16],[7.9,5.16,9.62,5.16],
-   [8.4,0,8.4,3.34],
-   [5.9,2.0,6.6,2.0],[7.8,2.0,9.62,2.0]].forEach(s => wall(s[0], s[1], s[2], s[3]));
-  // Tabique salón-cocina: desaparece con la cocina premium
-  const kitchenWall = new THREE.Group(); home.add(kitchenWall);
-  wall(5.9, 0, 5.9, 0.7, kitchenWall);
-  wall(5.9, 2.0, 5.9, 3.43, kitchenWall);
-  // Barandilla de terraza y tendedero (altura fija)
-  const rail = box(5.9, 3.37, 3.72, 0.08, 0.55, 0x8a927e, { rough: 0.6 });
-  rail.castShadow = false;
+  const T = 0.12;
+  // Perímetro norte y este
+  wall(1.1, -T, 5.6, T); wall(6.7, 0, T, 11.55); wall(6.7, 12.45, T, 0.75);
+  // Perímetro sur (cocina)
+  wall(1.1, 13.2, 5.6, T);
+  // Oeste zona noche con ventanas (huecos con cristal abajo)
+  wall(1.1 - T, 0, T, 0.7); wall(1.1 - T, 2.3, T, 1.65);
+  wall(1.1 - T, 5.35, T, 1.6);
+  // Oeste salón: corredera a terraza z 7,5–9,3; resto muro
+  wall(1.1 - T, 6.95, T, 0.55); wall(1.1 - T, 9.3, T, 1.8);
+  // Oeste cocina: puerta a tendedero z 11,7–12,5
+  wall(1.1 - T, 11.1, T, 0.6); wall(1.1 - T, 12.5, T, 0.7);
+  // Barandilla franja exterior
+  wall(-T, 7.0, T, 6.2); wall(0, 13.2, 1.1, T);
+  // Tabiques interiores
+  wall(1.1, 3.15, 3.25, 0.1);                    // D1 / D2
+  wall(4.35, 3.25, 0.1, 2.15); wall(4.35, 6.15, 0.1, 0.2); // D2 / distribuidor (puerta)
+  wall(4.95, 0, 0.1, 1.55);                      // D1 / baño 1 (puerta al sur)
+  wall(4.95, 2.35, 1.75, 0.1);                   // baño 1 sur
+  wall(5.25, 3.45, 1.45, 0.1);                   // baño 2 norte
+  wall(5.25, 3.55, 0.1, 0.75); wall(5.25, 5.1, 0.1, 1.25); // baño 2 oeste (puerta)
+  wall(5.25, 6.35, 1.45, 0.1);                   // baño 2 / salón
+  wall(1.1, 6.35, 3.25, 0.1);                    // D2 sur / armario
+  wall(4.35, 6.35, 0.1, 0.6);                    // armario este
+  wall(1.1, 11.1, 2.5, 0.1);                     // tabique TV salón/cocina
 
-  // Cristales en los huecos principales
   const glass = new THREE.MeshStandardMaterial({ color: 0xbcd6e2, transparent: true, opacity: 0.35, roughness: 0.15 });
-  [[1.0,0,3.9,0.05],[6.4,0,1.5,0.05],[0.8,6.7,2.2,0.05],[4.6,6.7,1.8,0.05],[6.6,1.98,1.2,0.05]]
-    .forEach(g => box(g[0], g[1], g[2], g[3], 1.5, 0, { y: 0.55, material: glass, shadow: false }));
-
-  // --- Mobiliario en volumen ---
-  const oak = 0xb98d5f, fabric = 0xe8e0d0, olive = 0x7a8450, terra = 0xc06b4a, dark = 0x3a3833;
-  // Salón: sofá, alfombra, mueble TV y tele
-  box(1.15, 2.05, 2.5, 1.45, 0.03, 0xe3d9c6, { y: 0.04, shadow: false });
-  box(1.3, 2.55, 2.2, 0.95, 0.42, fabric);
-  box(1.3, 3.28, 2.2, 0.22, 0.85, fabric);
-  box(1.3, 2.55, 0.24, 0.95, 0.62, fabric); box(3.26, 2.55, 0.24, 0.95, 0.62, fabric);
-  box(1.75, 2.72, 0.55, 0.18, 0.5, olive); box(2.55, 2.72, 0.55, 0.18, 0.5, terra);
-  box(1.95, 2.05, 0.95, 0.45, 0.32, oak);
-  box(1.25, 0.18, 2.3, 0.42, 0.45, oak);
-  box(1.45, 0.3, 1.9, 0.07, 1.05, dark, { y: 0.55, rough: 0.35 });
-  // Comedor
-  box(4.25, 1.15, 1.5, 0.95, 0.06, oak, { y: 0.72 });
-  [[4.35,1.25],[5.55,1.25],[4.35,1.9],[5.55,1.9]].forEach(p => box(p[0], p[1], 0.07, 0.07, 0.72, dark));
-  [[4.5,0.72],[5.15,0.72],[4.5,2.18],[5.15,2.18]].forEach(p => {
-    box(p[0], p[1], 0.45, 0.42, 0.08, fabric, { y: 0.45 });
-    box(p[0], p[1], 0.45, 0.07, 0.5, fabric, { y: 0.5 });
-  });
-  cyl(0.45, 0.55, 0.24, 0.45, terra); cyl(0.45, 0.55, 0.34, 0.65, olive, { y: 0.45 });
-  // Cocina: bancada en L, fregadero, inducción y frigorífico
-  box(5.98, 0.08, 2.34, 0.62, 0.9, 0xf0eadc);
-  box(5.98, 0.08, 2.34, 0.62, 0.05, 0xe8e4da, { y: 0.9, rough: 0.3 });
-  box(7.72, 0.7, 0.6, 1.22, 0.9, 0xf0eadc);
-  box(6.25, 0.2, 0.55, 0.4, 0.04, 0x9aa3a8, { y: 0.94, rough: 0.3 });
-  [[7.05,0.28],[7.35,0.28],[7.05,0.55],[7.35,0.55]].forEach(p => cyl(p[0], p[1], 0.11, 0.02, dark, { y: 0.95, shadow: false }));
-  box(8.02, 1.35, 0.34, 0.6, 1.85, 0xd7dde0, { rough: 0.4 });
-  // Península premium (oculta por defecto)
-  const premium = new THREE.Group(); premium.visible = false; home.add(premium);
-  box(4.62, 0.72, 1.28, 0.62, 0.9, 0xf0eadc, { group: premium });
-  box(4.62, 0.72, 1.28, 0.62, 0.05, 0xe8e4da, { y: 0.9, group: premium, rough: 0.3 });
-  [4.85, 5.45].forEach(x => {
-    cyl(x, 1.68, 0.19, 0.07, oak, { y: 0.62, group: premium });
-    cyl(x, 1.68, 0.035, 0.62, dark, { group: premium });
-  });
-  // Dormitorio principal: cama 160, mesillas y armario
-  box(0.45, 4.35, 1.7, 2.15, 0.35, 0xf3ecdd);
-  box(0.45, 4.35, 1.7, 0.16, 0.95, oak);
-  box(0.58, 4.6, 0.65, 0.42, 0.16, 0xffffff, { y: 0.35 }); box(1.35, 4.6, 0.65, 0.42, 0.16, 0xffffff, { y: 0.35 });
-  box(0.45, 5.15, 1.7, 1.35, 0.1, olive, { y: 0.35 });
-  box(0.08, 4.45, 0.32, 0.4, 0.45, oak); box(2.2, 4.45, 0.32, 0.4, 0.45, oak);
-  box(2.62, 3.72, 1.08, 0.62, 2.2, 0xe9e1d2);
-  // Dormitorio 2: escritorio, silla y sofá cama
-  box(3.95, 3.78, 1.5, 0.62, 0.06, oak, { y: 0.72 });
-  [[4.02,3.85],[5.3,3.85],[4.02,4.25],[5.3,4.25]].forEach(p => box(p[0], p[1], 0.06, 0.06, 0.72, dark));
-  box(4.45, 3.88, 0.55, 0.05, 0.38, dark, { y: 0.8, rough: 0.35 });
-  box(4.5, 4.55, 0.48, 0.45, 0.08, dark, { y: 0.45 }); box(4.5, 4.93, 0.48, 0.07, 0.55, dark, { y: 0.5 });
-  box(5.55, 5.15, 1.35, 1.5, 0.42, fabric);
-  box(5.55, 6.42, 1.35, 0.22, 0.8, fabric);
-  box(5.75, 5.55, 0.5, 0.16, 0.42, terra);
-  box(3.95, 6.05, 1.15, 0.55, 1.9, 0xe9e1d2);
-  // Baños: ducha, mueble lavabo e inodoro
-  function bath(z0, withTub) {
-    if (withTub) { box(8.15, z0 + 0.12, 1.35, 0.72, 0.55, 0xffffff, { rough: 0.35 }); }
-    else {
-      box(8.3, z0 + 0.12, 1.2, 0.85, 0.06, 0xe4e9e7, { y: 0.02, shadow: false });
-      box(8.3, z0 + 0.12, 1.2, 0.04, 1.9, 0, { material: glass, shadow: false });
-      cyl(9.25, z0 + 0.35, 0.11, 0.04, 0xb9c4c9, { y: 2.0, shadow: false });
-    }
-    box(7.12, z0 + 0.12, 0.95, 0.5, 0.55, oak, { y: 0.25 });
-    cyl(7.6, z0 + 0.37, 0.19, 0.12, 0xffffff, { y: 0.8, rough: 0.3 });
-    box(7.18, z0 + 0.95, 0.42, 0.55, 0.42, 0xffffff, { rough: 0.35 });
-    cyl(7.39, z0 + 1.18, 0.2, 0.08, 0xf2f2f2, { y: 0.42, rough: 0.35 });
+  function glazing(x, z, w, d, h = 1.5, y = 0.75) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), glass);
+    m.position.set(x + w / 2, y + h / 2, z + d / 2); home.add(m); return m;
   }
-  bath(3.6, false); bath(5.16, true);
-  // Terraza y tendedero
-  [[6.25,2.55],[7.35,2.55]].forEach(p => {
-    box(p[0], p[1], 0.58, 0.55, 0.38, fabric);
-    box(p[0], p[1] + 0.45, 0.58, 0.14, 0.55, fabric, { y: 0.3 });
-  });
-  cyl(7.12, 2.82, 0.26, 0.05, oak, { y: 0.52 }); cyl(7.12, 2.82, 0.04, 0.52, dark);
-  cyl(8.05, 3.05, 0.2, 0.4, terra); cyl(8.05, 3.05, 0.3, 0.55, olive, { y: 0.4 });
-  box(8.6, 2.25, 0.85, 0.06, 0.95, 0xb9c4c9); box(8.6, 3.05, 0.85, 0.06, 0.95, 0xb9c4c9);
-  box(8.72, 2.32, 0.6, 0.65, 0.5, 0xdfe7ea, { y: 0.35, shadow: false });
+  glazing(1.1 - T, 0.7, T, 1.6);       // ventana D1 oeste
+  glazing(1.1 - T, 3.95, T, 1.4);      // ventana D2 oeste
+  glazing(1.1 - T, 7.5, T, 1.8, 2.1, 0.1); // corredera salón-terraza
+  glazing(6.7, 0.5, T, 0.7, 0.9, 1.4); // ventana baño 1 este
+  glazing(6.7, 4.2, T, 0.7, 0.9, 1.4); // ventana baño 2 este
 
-  // Etiquetas de estancia
-  function label(text, x, z) {
+  // Mobiliario según el plano
+  const WHITE = 0xfbfaf7, OAK = 0xb98d5f, FABRIC = 0xe7ddcb, OLIVE = 0x7a8450, TERRA = 0xc06b4a;
+  // Dormitorio 1: cama contra pared norte, mesillas, armario este
+  box(2.15, 0.25, 1.6, 2.0, 0.45, WHITE); box(2.15, 0.25, 1.6, 0.55, 0.55, FABRIC);
+  box(1.65, 0.25, 0.4, 0.4, 0.45, OAK); box(3.85, 0.25, 0.4, 0.4, 0.45, OAK);
+  box(4.45, 0.1, 0.5, 1.9, 2.2, 0xe9e2d2);
+  // Dormitorio 2: dos camas individuales al norte, armario sur
+  box(1.35, 3.45, 0.95, 2.0, 0.45, WHITE); box(3.05, 3.45, 0.95, 2.0, 0.45, WHITE);
+  box(2.42, 3.45, 0.45, 0.4, 0.45, OAK);
+  box(1.5, 6.42, 2.75, 0.5, 2.2, 0xe9e2d2);
+  // Baño 1: ducha/bañera norte, WC y lavabo este
+  box(5.1, 0.12, 1.45, 0.8, 0.55, WHITE);
+  cyl(6.32, 1.25, 0.21, 0.42, WHITE); box(5.95, 1.62, 0.62, 0.55, 0.85, WHITE);
+  // Baño 2: bañera norte, lavabo este, WC sureste
+  box(5.4, 3.68, 1.18, 0.72, 0.55, WHITE);
+  box(6.05, 4.65, 0.55, 0.6, 0.85, WHITE); cyl(6.32, 5.85, 0.21, 0.42, WHITE);
+  // Salón: sofá noroeste mirando al sur (tabique TV), mesa centro, comedor noreste
+  box(1.55, 7.25, 2.2, 0.95, 0.75, FABRIC); box(1.55, 7.25, 2.2, 0.25, 0.95, FABRIC);
+  box(1.8, 7.55, 0.45, 0.45, 0.18, OLIVE, 0.62); box(3.05, 7.55, 0.45, 0.45, 0.18, TERRA, 0.62);
+  box(2.05, 8.75, 1.2, 0.65, 0.38, OAK);
+  box(1.7, 10.82, 1.6, 0.08, 0.95, 0x2c2a26, 0.55); // tele sobre tabique TV
+  box(5.35, 7.55, 0.95, 1.5, 0.74, OAK);
+  [[5.05,7.8],[5.05,8.55],[6.38,7.8],[6.38,8.55]].forEach(([x,z]) => box(x, z, 0.24, 0.42, 0.46, FABRIC));
+  // Cocina: encimera corrida sur, nevera NO; entrada este libre
+  box(1.25, 12.55, 3.9, 0.62, 0.92, 0xe9e2d2); box(1.25, 12.55, 3.9, 0.62, 0.05, 0x8a8f8c, 0.92);
+  box(1.55, 12.68, 0.55, 0.4, 0.04, 0x555b58, 0.97); // fregadero
+  box(3.15, 12.66, 0.58, 0.45, 0.03, 0x222222, 0.97); // inducción
+  box(1.25, 11.25, 0.75, 0.7, 1.9, 0xd7dbd8); // nevera NV
+  // Terraza y tendedero
+  box(0.18, 7.6, 0.62, 0.62, 0.72, FABRIC); box(0.18, 8.7, 0.62, 0.62, 0.72, FABRIC);
+  cyl(0.55, 8.45, 0.26, 0.5, OAK);
+  box(0.15, 11.2, 0.8, 0.08, 1.1, 0xb9c0bd, 0.5);
+
+  // Cocina premium: península al este de la nevera, taburetes al sur
+  const premium = new THREE.Group(); premium.visible = false; home.add(premium);
+  box(2.0, 11.25, 1.7, 0.62, 0.92, 0xe9e2d2, 0, premium);
+  box(2.0, 11.25, 1.7, 0.62, 0.05, 0x8a8f8c, 0.92, premium);
+  [2.45, 3.25].forEach(x => { cyl(x, 12.15, 0.19, 0.68, OAK, 0, premium); });
+
+  // Etiquetas
+  function label(text, x, z, y = 1.55) {
     const c = document.createElement('canvas'); c.width = 512; c.height = 128;
     const g = c.getContext('2d');
-    g.fillStyle = 'rgba(255,253,248,0.88)';
-    g.beginPath(); g.roundRect(56, 24, 400, 80, 40); g.fill();
+    g.fillStyle = 'rgba(255,253,248,0.92)';
+    g.beginPath(); g.roundRect(56, 22, 400, 84, 24); g.fill();
     g.fillStyle = '#2c2a26'; g.font = '600 44px system-ui, sans-serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(text, 256, 66);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 66);
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
-    sp.scale.set(1.9, 0.475, 1);
-    sp.position.set(x + OX, 1.75, z + OZ);
-    sp.renderOrder = 10;
-    home.add(sp);
+    sp.scale.set(1.9, 0.48, 1); sp.position.set(x, y, z); home.add(sp);
   }
-  label('Salón-comedor', 2.95, 1.8); label('Cocina', 7.15, 1.0); label('Terraza', 7.15, 2.72);
-  label('Dormitorio principal', 1.9, 5.2); label('Dormitorio 2', 5.4, 5.2);
-  label('Baño 1', 8.3, 4.38); label('Baño 2', 8.3, 5.93);
+  label('Dormitorio 1', 2.9, 1.7); label('Baño 1', 5.85, 1.5);
+  label('Dormitorio 2', 2.7, 5.6); label('Baño 2', 6.0, 5.2);
+  label('Distribuidor', 4.8, 4.6, 1.35);
+  label('Salón-comedor', 3.9, 9.2); label('Cocina', 3.1, 12.0);
+  label('Terraza', 0.55, 8.6, 1.35); label('Tendedero', 0.55, 11.9, 1.35);
+  label('Entrada', 6.0, 11.9, 1.35);
 
-  // Vistas y controles de la interfaz
+  function setWallHeight(h) { walls.forEach(w => { w.scale.y = h; w.position.y = h / 2; }); }
+  setWallHeight(1.15);
+
   const views = {
-    general:    { pos: [9.5, 9, 11],    tgt: [0, 0.4, 0] },
-    cenital:    { pos: [0, 16, 0.01],   tgt: [0, 0, 0] },
-    salon:      { pos: [7.5, 5.5, -7],  tgt: [-1.9, 0.3, -1.6] },
-    dormitorio: { pos: [4.5, 5.5, 8.5], tgt: [-2.9, 0.3, 1.8] }
+    general: { pos: [11, 11, 15], tgt: [3.3, 0, 6.6] },
+    cenital: { pos: [3.3, 19, 6.65], tgt: [3.3, 0, 6.6] },
+    salon: { pos: [7.6, 4.6, 13.6], tgt: [3.4, 0.4, 9.0] },
+    dormitorio: { pos: [7.4, 4.4, 5.4], tgt: [2.8, 0.4, 1.5] }
   };
   let anim = null;
   function goView(name) {
     const v = views[name]; if (!v) return;
-    anim = {
-      t0: performance.now(), dur: 750,
-      p0: camera.position.clone(), p1: new THREE.Vector3(...v.pos),
-      q0: controls.target.clone(), q1: new THREE.Vector3(...v.tgt)
-    };
+    anim = { t: 0, p0: camera.position.clone(), p1: new THREE.Vector3(...v.pos),
+             q0: controls.target.clone(), q1: new THREE.Vector3(...v.tgt) };
   }
   document.querySelectorAll('[data-view]').forEach(b =>
     b.addEventListener('click', () => goView(b.dataset.view)));
-
   const btnPremium = document.getElementById('btn-premium');
   btnPremium.addEventListener('click', () => {
-    const on = btnPremium.getAttribute('aria-pressed') !== 'true';
-    btnPremium.setAttribute('aria-pressed', String(on));
-    premium.visible = on;
-    kitchenWall.visible = !on;
+    premium.visible = !premium.visible;
+    btnPremium.setAttribute('aria-pressed', String(premium.visible));
   });
   const btnWalls = document.getElementById('btn-walls');
   btnWalls.addEventListener('click', () => {
-    const on = btnWalls.getAttribute('aria-pressed') !== 'true';
-    btnWalls.setAttribute('aria-pressed', String(on));
-    walls.forEach(w => { w.scale.y = on ? 2.55 : 1.15; });
+    const high = btnWalls.getAttribute('aria-pressed') !== 'true';
+    btnWalls.setAttribute('aria-pressed', String(high));
+    setWallHeight(high ? 2.55 : 1.15);
   });
 
   function resize() {
     const w = wrap.clientWidth, h = wrap.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
-  new ResizeObserver(resize).observe(wrap);
-  resize();
-
+  new ResizeObserver(resize).observe(wrap); resize();
+  msg.remove();
   renderer.setAnimationLoop(() => {
     if (anim) {
-      const k = Math.min(1, (performance.now() - anim.t0) / anim.dur);
-      const e = 1 - Math.pow(1 - k, 3);
+      anim.t = Math.min(1, anim.t + 0.03);
+      const e = 1 - Math.pow(1 - anim.t, 3);
       camera.position.lerpVectors(anim.p0, anim.p1, e);
       controls.target.lerpVectors(anim.q0, anim.q1, e);
-      if (k >= 1) anim = null;
+      if (anim.t >= 1) anim = null;
     }
-    controls.update();
-    renderer.render(scene, camera);
+    controls.update(); renderer.render(scene, camera);
   });
-
-  msg.remove();
-} catch (err) {
+} catch (e) {
   msg.textContent = 'No se ha podido cargar la maqueta 3D (hace falta conexión para la librería). El resto del proyecto sigue disponible abajo.';
 }
 </script>
