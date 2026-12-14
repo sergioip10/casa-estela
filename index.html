@@ -54,6 +54,13 @@ th,td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid var(--line);f
 th{background:#f1ead9}
 td.num,th.num{text-align:right;white-space:nowrap}
 footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.88rem}
+/* Maqueta 3D */
+#visor3d{position:relative;height:min(72vh,34rem);min-height:22rem;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:linear-gradient(180deg,#eaf0f2,#f7f3ec);touch-action:none}
+#visor3d canvas{display:block;width:100%;height:100%}
+.v3d-bar{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.v3d-bar button{font:inherit;font-size:.9rem;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.v3d-bar button[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#fff}
+.v3d-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem;color:var(--muted)}
 @media(max-width:560px){.plan{grid-template-columns:repeat(2,1fr)}.room{grid-column:auto!important;grid-row:auto!important}.r-salon{grid-column:1/3!important}}
 </style>
 </head>
@@ -64,10 +71,27 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
   <p>2 dormitorios · 2 baños · 58,81 m² útiles interiores + 5,21 m² de terrazas. Un proyecto para decidir juntos cómo la amueblamos y decoramos.</p>
 </header>
 <nav>
-  <a href="#plano">Plano</a><a href="#estancias">Estancias</a><a href="#propuestas">Propuestas</a>
+  <a href="#maqueta">Maqueta 3D</a><a href="#plano">Plano</a><a href="#estancias">Estancias</a><a href="#propuestas">Propuestas</a>
   <a href="#coherencia">Coherencia</a><a href="#decisiones">Decisiones</a><a href="#presupuesto">Presupuesto</a>
 </nav>
 <main>
+
+<section id="maqueta">
+  <h2>Maqueta 3D de la vivienda</h2>
+  <p class="lead">Modelo a escala aproximada desde las superficies del plano comercial. Arrastra con un dedo o el ratón para girar, pellizca o usa la rueda para acercar, y prueba las vistas y la cocina premium.</p>
+  <div class="v3d-bar" role="group" aria-label="Vistas de la maqueta">
+    <button type="button" data-view="general">Vista general</button>
+    <button type="button" data-view="cenital">Cenital</button>
+    <button type="button" data-view="salon">Salón</button>
+    <button type="button" data-view="dormitorio">Dormitorio principal</button>
+    <button type="button" id="btn-premium" aria-pressed="false">Cocina premium</button>
+    <button type="button" id="btn-walls" aria-pressed="false">Paredes altas</button>
+  </div>
+  <div id="visor3d" aria-label="Maqueta tridimensional interactiva de la vivienda">
+    <div class="v3d-msg" id="v3d-msg">Cargando maqueta 3D…</div>
+  </div>
+  <p class="note">Distribución esquemática: las superficies por estancia son las del plano; la geometría exacta, los huecos y el mobiliario son orientativos y habrá que confirmarlos en obra.</p>
+</section>
 
 <section id="plano">
   <h2>Plano esquemático</h2>
@@ -171,6 +195,282 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
 
 </main>
 <footer>Proyecto en curso · Medidas aproximadas del plano comercial · Hecho para decidir en pareja</footer>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const wrap = document.getElementById('visor3d');
+const msg = document.getElementById('v3d-msg');
+try {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xeaf0f2);
+  scene.fog = new THREE.Fog(0xeaf0f2, 30, 60);
+
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.set(9.5, 9, 11);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  wrap.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0.4, 0);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.maxPolarAngle = Math.PI * 0.49;
+  controls.minDistance = 3;
+  controls.maxDistance = 30;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cdb8, 1.15));
+  const sun = new THREE.DirectionalLight(0xfff2dd, 2.2);
+  sun.position.set(8, 14, 6);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -9; sun.shadow.camera.right = 9;
+  sun.shadow.camera.top = 9; sun.shadow.camera.bottom = -9;
+  scene.add(sun);
+
+  // Coordenadas en metros; origen desplazado al centro de la vivienda.
+  const OX = -4.81, OZ = -3.38;
+  const home = new THREE.Group();
+  scene.add(home);
+
+  const mat = (c, r = 0.85) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0.02 });
+  function box(x, z, w, d, h, color, opts = {}) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), opts.material || mat(color, opts.rough));
+    m.position.set(x + w / 2 + OX, (opts.y || 0) + h / 2, z + d / 2 + OZ);
+    m.castShadow = opts.shadow !== false;
+    m.receiveShadow = true;
+    (opts.group || home).add(m);
+    return m;
+  }
+  function cyl(x, z, r, h, color, opts = {}) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 24), opts.material || mat(color, opts.rough));
+    m.position.set(x + OX, (opts.y || 0) + h / 2, z + OZ);
+    m.castShadow = opts.shadow !== false;
+    m.receiveShadow = true;
+    (opts.group || home).add(m);
+    return m;
+  }
+
+  // Suelo exterior y losa
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), mat(0xdfe5d8, 1));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.16; ground.receiveShadow = true;
+  scene.add(ground);
+  box(-0.25, -0.25, 10.12, 7.25, 0.16, 0xcbbfa8, { y: -0.16, shadow: false });
+
+  // Suelos por estancia: [x, z, ancho, fondo, color]
+  const floors = [
+    [0, 0, 5.9, 3.6, 0xc9a87c],        // salón-comedor 21,22 m²
+    [5.9, 0, 2.5, 2.0, 0xd9d2c4],      // cocina 5,00 m²
+    [5.9, 2.0, 2.5, 1.43, 0xb9c4a4],   // terraza cubierta 3,57 m²
+    [8.4, 2.0, 1.22, 1.34, 0xcac2b2],  // tendedero 1,64 m²
+    [8.4, 0, 1.22, 2.0, 0xc9a87c],     // distribuidor 2,44 m²
+    [0, 3.6, 3.8, 3.15, 0xc9a87c],     // dormitorio principal 11,95 m²
+    [3.8, 3.6, 3.2, 3.15, 0xc9a87c],   // dormitorio 2 10,07 m²
+    [7.0, 3.6, 2.62, 1.56, 0xcfd8d6],  // baño 1 4,09 m²
+    [7.0, 5.16, 2.62, 1.54, 0xd8d2c6]  // baño 2 4,04 m²
+  ];
+  floors.forEach(f => box(f[0], f[1], f[2], f[3], 0.04, f[4], { y: 0, shadow: false, rough: 0.95 }));
+
+  // Paredes: segmentos [x1, z1, x2, z2]; altura conmutable baja/alta.
+  const walls = [];
+  const wallGeo = new THREE.BoxGeometry(1, 1, 1);
+  wallGeo.translate(0, 0.5, 0);
+  const wallMat = mat(0xf5efe3, 0.95);
+  function wall(x1, z1, x2, z2, group) {
+    const len = Math.hypot(x2 - x1, z2 - z1);
+    const m = new THREE.Mesh(wallGeo, wallMat);
+    m.scale.set(len, 1.15, 0.12);
+    m.position.set((x1 + x2) / 2 + OX, 0, (z1 + z2) / 2 + OZ);
+    m.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
+    m.castShadow = true; m.receiveShadow = true;
+    (group || home).add(m);
+    walls.push(m);
+    return m;
+  }
+  // Perímetro con huecos de ventana y puerta de entrada
+  [[0,0,1,0],[4.9,0,5.9,0],[5.9,0,6.4,0],[7.9,0,8.4,0],[8.4,0,8.85,0],[9.25,0,9.62,0],
+   [9.62,0,9.62,4.0],[9.62,4.5,9.62,5.6],[9.62,6.0,9.62,6.7],
+   [0,6.75,0.8,6.75],[3.0,6.75,4.6,6.75],[6.4,6.75,9.62,6.75],
+   [0,0,0,6.75]].forEach(s => wall(s[0], s[1], s[2], s[3]));
+  // Tabiques interiores con huecos de puerta
+  [[0,3.6,3.2,3.6],[4.0,3.6,6.2,3.6],[7.0,3.6,9.62,3.6],
+   [3.8,3.6,3.8,6.75],[7.0,3.6,7.0,6.7],
+   [7.0,5.16,7.2,5.16],[7.9,5.16,9.62,5.16],
+   [8.4,0,8.4,3.34],
+   [5.9,2.0,6.6,2.0],[7.8,2.0,9.62,2.0]].forEach(s => wall(s[0], s[1], s[2], s[3]));
+  // Tabique salón-cocina: desaparece con la cocina premium
+  const kitchenWall = new THREE.Group(); home.add(kitchenWall);
+  wall(5.9, 0, 5.9, 0.7, kitchenWall);
+  wall(5.9, 2.0, 5.9, 3.43, kitchenWall);
+  // Barandilla de terraza y tendedero (altura fija)
+  const rail = box(5.9, 3.37, 3.72, 0.08, 0.55, 0x8a927e, { rough: 0.6 });
+  rail.castShadow = false;
+
+  // Cristales en los huecos principales
+  const glass = new THREE.MeshStandardMaterial({ color: 0xbcd6e2, transparent: true, opacity: 0.35, roughness: 0.15 });
+  [[1.0,0,3.9,0.05],[6.4,0,1.5,0.05],[0.8,6.7,2.2,0.05],[4.6,6.7,1.8,0.05],[6.6,1.98,1.2,0.05]]
+    .forEach(g => box(g[0], g[1], g[2], g[3], 1.5, 0, { y: 0.55, material: glass, shadow: false }));
+
+  // --- Mobiliario en volumen ---
+  const oak = 0xb98d5f, fabric = 0xe8e0d0, olive = 0x7a8450, terra = 0xc06b4a, dark = 0x3a3833;
+  // Salón: sofá, alfombra, mueble TV y tele
+  box(1.15, 2.05, 2.5, 1.45, 0.03, 0xe3d9c6, { y: 0.04, shadow: false });
+  box(1.3, 2.55, 2.2, 0.95, 0.42, fabric);
+  box(1.3, 3.28, 2.2, 0.22, 0.85, fabric);
+  box(1.3, 2.55, 0.24, 0.95, 0.62, fabric); box(3.26, 2.55, 0.24, 0.95, 0.62, fabric);
+  box(1.75, 2.72, 0.55, 0.18, 0.5, olive); box(2.55, 2.72, 0.55, 0.18, 0.5, terra);
+  box(1.95, 2.05, 0.95, 0.45, 0.32, oak);
+  box(1.25, 0.18, 2.3, 0.42, 0.45, oak);
+  box(1.45, 0.3, 1.9, 0.07, 1.05, dark, { y: 0.55, rough: 0.35 });
+  // Comedor
+  box(4.25, 1.15, 1.5, 0.95, 0.06, oak, { y: 0.72 });
+  [[4.35,1.25],[5.55,1.25],[4.35,1.9],[5.55,1.9]].forEach(p => box(p[0], p[1], 0.07, 0.07, 0.72, dark));
+  [[4.5,0.72],[5.15,0.72],[4.5,2.18],[5.15,2.18]].forEach(p => {
+    box(p[0], p[1], 0.45, 0.42, 0.08, fabric, { y: 0.45 });
+    box(p[0], p[1], 0.45, 0.07, 0.5, fabric, { y: 0.5 });
+  });
+  cyl(0.45, 0.55, 0.24, 0.45, terra); cyl(0.45, 0.55, 0.34, 0.65, olive, { y: 0.45 });
+  // Cocina: bancada en L, fregadero, inducción y frigorífico
+  box(5.98, 0.08, 2.34, 0.62, 0.9, 0xf0eadc);
+  box(5.98, 0.08, 2.34, 0.62, 0.05, 0xe8e4da, { y: 0.9, rough: 0.3 });
+  box(7.72, 0.7, 0.6, 1.22, 0.9, 0xf0eadc);
+  box(6.25, 0.2, 0.55, 0.4, 0.04, 0x9aa3a8, { y: 0.94, rough: 0.3 });
+  [[7.05,0.28],[7.35,0.28],[7.05,0.55],[7.35,0.55]].forEach(p => cyl(p[0], p[1], 0.11, 0.02, dark, { y: 0.95, shadow: false }));
+  box(8.02, 1.35, 0.34, 0.6, 1.85, 0xd7dde0, { rough: 0.4 });
+  // Península premium (oculta por defecto)
+  const premium = new THREE.Group(); premium.visible = false; home.add(premium);
+  box(4.62, 0.72, 1.28, 0.62, 0.9, 0xf0eadc, { group: premium });
+  box(4.62, 0.72, 1.28, 0.62, 0.05, 0xe8e4da, { y: 0.9, group: premium, rough: 0.3 });
+  [4.85, 5.45].forEach(x => {
+    cyl(x, 1.68, 0.19, 0.07, oak, { y: 0.62, group: premium });
+    cyl(x, 1.68, 0.035, 0.62, dark, { group: premium });
+  });
+  // Dormitorio principal: cama 160, mesillas y armario
+  box(0.45, 4.35, 1.7, 2.15, 0.35, 0xf3ecdd);
+  box(0.45, 4.35, 1.7, 0.16, 0.95, oak);
+  box(0.58, 4.6, 0.65, 0.42, 0.16, 0xffffff, { y: 0.35 }); box(1.35, 4.6, 0.65, 0.42, 0.16, 0xffffff, { y: 0.35 });
+  box(0.45, 5.15, 1.7, 1.35, 0.1, olive, { y: 0.35 });
+  box(0.08, 4.45, 0.32, 0.4, 0.45, oak); box(2.2, 4.45, 0.32, 0.4, 0.45, oak);
+  box(2.62, 3.72, 1.08, 0.62, 2.2, 0xe9e1d2);
+  // Dormitorio 2: escritorio, silla y sofá cama
+  box(3.95, 3.78, 1.5, 0.62, 0.06, oak, { y: 0.72 });
+  [[4.02,3.85],[5.3,3.85],[4.02,4.25],[5.3,4.25]].forEach(p => box(p[0], p[1], 0.06, 0.06, 0.72, dark));
+  box(4.45, 3.88, 0.55, 0.05, 0.38, dark, { y: 0.8, rough: 0.35 });
+  box(4.5, 4.55, 0.48, 0.45, 0.08, dark, { y: 0.45 }); box(4.5, 4.93, 0.48, 0.07, 0.55, dark, { y: 0.5 });
+  box(5.55, 5.15, 1.35, 1.5, 0.42, fabric);
+  box(5.55, 6.42, 1.35, 0.22, 0.8, fabric);
+  box(5.75, 5.55, 0.5, 0.16, 0.42, terra);
+  box(3.95, 6.05, 1.15, 0.55, 1.9, 0xe9e1d2);
+  // Baños: ducha, mueble lavabo e inodoro
+  function bath(z0, withTub) {
+    if (withTub) { box(8.15, z0 + 0.12, 1.35, 0.72, 0.55, 0xffffff, { rough: 0.35 }); }
+    else {
+      box(8.3, z0 + 0.12, 1.2, 0.85, 0.06, 0xe4e9e7, { y: 0.02, shadow: false });
+      box(8.3, z0 + 0.12, 1.2, 0.04, 1.9, 0, { material: glass, shadow: false });
+      cyl(9.25, z0 + 0.35, 0.11, 0.04, 0xb9c4c9, { y: 2.0, shadow: false });
+    }
+    box(7.12, z0 + 0.12, 0.95, 0.5, 0.55, oak, { y: 0.25 });
+    cyl(7.6, z0 + 0.37, 0.19, 0.12, 0xffffff, { y: 0.8, rough: 0.3 });
+    box(7.18, z0 + 0.95, 0.42, 0.55, 0.42, 0xffffff, { rough: 0.35 });
+    cyl(7.39, z0 + 1.18, 0.2, 0.08, 0xf2f2f2, { y: 0.42, rough: 0.35 });
+  }
+  bath(3.6, false); bath(5.16, true);
+  // Terraza y tendedero
+  [[6.25,2.55],[7.35,2.55]].forEach(p => {
+    box(p[0], p[1], 0.58, 0.55, 0.38, fabric);
+    box(p[0], p[1] + 0.45, 0.58, 0.14, 0.55, fabric, { y: 0.3 });
+  });
+  cyl(7.12, 2.82, 0.26, 0.05, oak, { y: 0.52 }); cyl(7.12, 2.82, 0.04, 0.52, dark);
+  cyl(8.05, 3.05, 0.2, 0.4, terra); cyl(8.05, 3.05, 0.3, 0.55, olive, { y: 0.4 });
+  box(8.6, 2.25, 0.85, 0.06, 0.95, 0xb9c4c9); box(8.6, 3.05, 0.85, 0.06, 0.95, 0xb9c4c9);
+  box(8.72, 2.32, 0.6, 0.65, 0.5, 0xdfe7ea, { y: 0.35, shadow: false });
+
+  // Etiquetas de estancia
+  function label(text, x, z) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = 'rgba(255,253,248,0.88)';
+    g.beginPath(); g.roundRect(56, 24, 400, 80, 40); g.fill();
+    g.fillStyle = '#2c2a26'; g.font = '600 44px system-ui, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, 256, 66);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+    sp.scale.set(1.9, 0.475, 1);
+    sp.position.set(x + OX, 1.75, z + OZ);
+    sp.renderOrder = 10;
+    home.add(sp);
+  }
+  label('Salón-comedor', 2.95, 1.8); label('Cocina', 7.15, 1.0); label('Terraza', 7.15, 2.72);
+  label('Dormitorio principal', 1.9, 5.2); label('Dormitorio 2', 5.4, 5.2);
+  label('Baño 1', 8.3, 4.38); label('Baño 2', 8.3, 5.93);
+
+  // Vistas y controles de la interfaz
+  const views = {
+    general:    { pos: [9.5, 9, 11],    tgt: [0, 0.4, 0] },
+    cenital:    { pos: [0, 16, 0.01],   tgt: [0, 0, 0] },
+    salon:      { pos: [7.5, 5.5, -7],  tgt: [-1.9, 0.3, -1.6] },
+    dormitorio: { pos: [4.5, 5.5, 8.5], tgt: [-2.9, 0.3, 1.8] }
+  };
+  let anim = null;
+  function goView(name) {
+    const v = views[name]; if (!v) return;
+    anim = {
+      t0: performance.now(), dur: 750,
+      p0: camera.position.clone(), p1: new THREE.Vector3(...v.pos),
+      q0: controls.target.clone(), q1: new THREE.Vector3(...v.tgt)
+    };
+  }
+  document.querySelectorAll('[data-view]').forEach(b =>
+    b.addEventListener('click', () => goView(b.dataset.view)));
+
+  const btnPremium = document.getElementById('btn-premium');
+  btnPremium.addEventListener('click', () => {
+    const on = btnPremium.getAttribute('aria-pressed') !== 'true';
+    btnPremium.setAttribute('aria-pressed', String(on));
+    premium.visible = on;
+    kitchenWall.visible = !on;
+  });
+  const btnWalls = document.getElementById('btn-walls');
+  btnWalls.addEventListener('click', () => {
+    const on = btnWalls.getAttribute('aria-pressed') !== 'true';
+    btnWalls.setAttribute('aria-pressed', String(on));
+    walls.forEach(w => { w.scale.y = on ? 2.55 : 1.15; });
+  });
+
+  function resize() {
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(wrap);
+  resize();
+
+  renderer.setAnimationLoop(() => {
+    if (anim) {
+      const k = Math.min(1, (performance.now() - anim.t0) / anim.dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      camera.position.lerpVectors(anim.p0, anim.p1, e);
+      controls.target.lerpVectors(anim.q0, anim.q1, e);
+      if (k >= 1) anim = null;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  });
+
+  msg.remove();
+} catch (err) {
+  msg.textContent = 'No se ha podido cargar la maqueta 3D (hace falta conexión para la librería). El resto del proyecto sigue disponible abajo.';
+}
+</script>
 <script>
 (function(){
   var boxes=document.querySelectorAll('#checklist input[type=checkbox]');
