@@ -58,6 +58,28 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
 .v3d-bar button[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#fff}
 .v3d-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem;color:var(--muted)}
 
+
+/* Editor de decoración */
+.decor{margin-top:1rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem}
+.decor h3{margin:.2rem 0 .5rem;font-size:1.05rem}
+.decor .row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.55rem 0}
+.decor button{font:inherit;font-size:.9rem;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.decor button[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#fff}
+.decor button:disabled{opacity:.45;cursor:default}
+.decor input[type=text]{font:inherit;font-size:.92rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:999px;min-width:11rem;flex:1}
+.decor select{font:inherit;font-size:.92rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:999px;background:#fff}
+.accent-dot{width:2rem;height:2rem;border-radius:50%!important;padding:0!important}
+.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.45rem;margin:.6rem 0}
+.catalog button{text-align:left;border-radius:12px;padding:.55rem .7rem;line-height:1.3}
+.catalog button b{display:block;font-size:.92rem}
+.catalog button span{font-size:.8rem;color:var(--muted)}
+#sel-bar{display:none;background:#f1ead9;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}
+#sel-bar.on{display:block}
+#avisos{margin:.6rem 0;padding:.6rem .8rem;border-radius:12px;background:#eef2e4;border:1px solid #d5ddc0;font-size:.92rem}
+#avisos.warn{background:#fbeee6;border-color:#eec9ae}
+#compra-lista{margin:.4rem 0;padding-left:1.15rem}
+#compra-lista li{margin:.2rem 0;font-size:.94rem}
+details.decor-cat summary{cursor:pointer;font-weight:600;padding:.3rem 0}
 </style>
 </head>
 <body>
@@ -67,14 +89,14 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
   <p>2 dormitorios · 2 baños · 58,81 m² útiles interiores + 5,21 m² de terrazas. Un proyecto para decidir juntos cómo la amueblamos y decoramos.</p>
 </header>
 <nav>
-  <a href="#maqueta">Maqueta 3D</a><a href="#plano">Plano</a><a href="#estancias">Estancias</a><a href="#propuestas">Propuestas</a>
+  <a href="#maqueta">Maqueta 3D</a><a href="#decorar">Decorar</a><a href="#plano">Plano</a><a href="#estancias">Estancias</a><a href="#propuestas">Propuestas</a>
   <a href="#coherencia">Coherencia</a><a href="#decisiones">Decisiones</a><a href="#presupuesto">Presupuesto</a>
 </nav>
 <main>
 
 <section id="maqueta">
   <h2>Maqueta 3D de la vivienda</h2>
-  <p class="lead">Geometría medida sobre el plano comercial: zona de noche al norte, salón y cocina abierta al sur, terraza y tendedero en la franja oeste estrecha y entrada por el sureste, con los pilares y el bloque entre baños en su sitio. Arrastra con un dedo o el ratón para girar, pellizca o usa la rueda para acercar, y prueba las vistas y la cocina premium.</p>
+  <p class="lead">Geometría medida sobre el plano comercial: zona de noche al norte, salón y cocina abierta al sur, terraza y tendedero en la franja oeste estrecha y entrada por el sureste, con los pilares y el bloque entre baños en su sitio. Arrastra con un dedo o el ratón para girar, pellizca o usa la rueda para acercar, y prueba las vistas y la cocina premium. Abajo, en «Decorar», podéis mover los muebles, aplicar las tres propuestas y compartir el diseño por enlace.</p>
   <div class="v3d-bar" role="group" aria-label="Vistas de la maqueta">
     <button type="button" data-view="general">Vista general</button>
     <button type="button" data-view="cenital">Cenital</button>
@@ -87,6 +109,54 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
     <div class="v3d-msg" id="v3d-msg">Cargando maqueta 3D…</div>
   </div>
   <p class="note">Coordenadas tomadas del plano comercial (contorno, pilares, huecos y formas de cada estancia); medidas aproximadas que habrá que confirmar en obra. Paredes y pilares comparten color, como en la vivienda real: el pilar se distingue por su grosor y saliente, y mantiene su altura aunque bajes las paredes. Los armarios son mueble diferenciado.</p>
+
+  <div class="decor" id="decorar">
+    <h3>Decorar nuestra casa</h3>
+    <p class="note">Toca un mueble en la maqueta y arrástralo con el dedo o el ratón; el resto de la maqueta se gira como siempre. Los muebles no pueden atravesar paredes, pilares ni armarios, ni tapar puertas: si un sitio no vale, la pieza se queda en el último sitio válido y te lo digo abajo. Todo se refleja a la vez en el plano 2D.</p>
+    <div class="row" role="group" aria-label="Propuestas">
+      <strong>Propuesta:</strong>
+      <button type="button" data-preset="equilibrada">1 · Equilibrada</button>
+      <button type="button" data-preset="social">2 · Social</button>
+      <button type="button" data-preset="cine">3 · Cine y descanso</button>
+      <button type="button" id="btn-undo" disabled>Deshacer</button>
+    </div>
+    <div class="row" role="group" aria-label="Color de acento">
+      <strong>Acento:</strong>
+      <button type="button" class="accent-dot" data-accent="olive" style="background:#7a8450" aria-label="Oliva" aria-pressed="true"></button>
+      <button type="button" class="accent-dot" data-accent="terra" style="background:#c06b4a" aria-label="Terracota" aria-pressed="false"></button>
+      <button type="button" class="accent-dot" data-accent="blue" style="background:#6d8296" aria-label="Azul grisáceo" aria-pressed="false"></button>
+      <span class="note">Un solo acento en textiles y objetos pequeños, como manda el criterio de coherencia.</span>
+    </div>
+    <details class="decor-cat">
+      <summary>Añadir muebles del catálogo (medidas reales)</summary>
+      <div class="catalog" id="catalog"></div>
+      <p class="note">Cada pieza entra en el primer hueco válido de su estancia natural; luego arrástrala donde quieras.</p>
+    </details>
+    <div id="sel-bar">
+      <strong id="sel-name">Mueble</strong> <span class="note" id="sel-info"></span>
+      <div class="row">
+        <button type="button" id="btn-rot">Girar 90°</button>
+        <button type="button" id="btn-dup">Duplicar</button>
+        <button type="button" id="btn-del">Quitar</button>
+      </div>
+    </div>
+    <div id="avisos" role="status">Sin avisos: todos los pasos están libres.</div>
+    <div class="row">
+      <input type="text" id="design-name" placeholder="Nombre del diseño (p. ej. Nuestro salón)" maxlength="60">
+      <button type="button" id="btn-save">Guardar diseño</button>
+      <select id="saved-list" aria-label="Diseños guardados"><option value="">Diseños guardados…</option></select>
+      <button type="button" id="btn-load">Abrir</button>
+      <button type="button" id="btn-del-design">Borrar</button>
+    </div>
+    <div class="row">
+      <button type="button" id="btn-share">Copiar enlace para compartir</button>
+      <input type="text" id="share-link" readonly placeholder="Aquí aparecerá el enlace con este diseño exacto" aria-label="Enlace del diseño">
+    </div>
+    <p class="note">El diseño viaja dentro del enlace: quien lo abra verá exactamente esta distribución, con su acento y su cocina premium o estándar, y podrá seguir moviendo muebles y devolver otro enlace. Los diseños guardados quedan en este navegador.</p>
+    <h3>Lista de compra de este diseño</h3>
+    <ul id="compra-lista"></ul>
+    <p><strong id="compra-total"></strong> <span class="note">Rangos orientativos de mercado, sin cocina, baños ni armarios empotrados, que ya vienen con la vivienda.</span></p>
+  </div>
 </section>
 
 <section id="plano">
@@ -220,6 +290,7 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
  [0.02,0.65,0.25,1.75],[0.02,3.44,0.25,1.17],[0.98,6.90,0.25,1.05]
 ]}
 </script>
+<script type="application/json" id="design-data">{"catalog": {"sofa2": {"name": "Sofá 2 plazas", "w": 1.8, "d": 0.9, "h": 0.85, "price": [700, 1400], "room": [3.4, 7.6]}, "sofa3": {"name": "Sofá 3 plazas", "w": 2.1, "d": 0.95, "h": 0.85, "price": [900, 1800], "room": [3.4, 7.6]}, "chaise": {"name": "Sofá chaise longue", "w": 2.3, "d": 1.5, "h": 0.85, "price": [1100, 2200], "room": [3.4, 7.6]}, "armchair": {"name": "Sillón de lectura", "w": 0.8, "d": 0.85, "h": 0.9, "price": [300, 700], "room": [3.4, 7.6]}, "coffee": {"name": "Mesa de centro", "w": 1.15, "d": 0.6, "h": 0.4, "price": [150, 400], "room": [3.4, 8.1]}, "dining4": {"name": "Mesa comedor 4", "w": 1.4, "d": 0.9, "h": 0.75, "price": [350, 800], "room": [5.1, 7.6]}, "dining6": {"name": "Mesa comedor 6", "w": 1.8, "d": 0.95, "h": 0.75, "price": [500, 1100], "room": [5.1, 7.6]}, "chair": {"name": "Silla de comedor", "w": 0.45, "d": 0.5, "h": 0.85, "price": [80, 200], "room": [5.1, 7.6]}, "tvstand": {"name": "Mueble TV", "w": 1.4, "d": 0.4, "h": 0.45, "price": [250, 600], "room": [2.7, 8.9]}, "rug": {"name": "Alfombra", "w": 2.4, "d": 1.7, "h": 0.03, "price": [150, 450], "room": [3.4, 8.0], "flat": true}, "plant": {"name": "Planta grande", "w": 0.45, "d": 0.45, "h": 1.2, "price": [40, 120], "room": [5.7, 6.5]}, "lamp": {"name": "Lámpara de pie", "w": 0.35, "d": 0.35, "h": 1.6, "price": [80, 250], "room": [1.6, 6.8]}, "bed160": {"name": "Cama 160", "w": 1.6, "d": 2.0, "h": 0.55, "price": [800, 1600], "room": [2.3, 1.5]}, "bed150": {"name": "Cama 150", "w": 1.5, "d": 2.0, "h": 0.55, "price": [700, 1400], "room": [2.3, 1.5]}, "bed140": {"name": "Cama 140", "w": 1.4, "d": 2.0, "h": 0.55, "price": [600, 1200], "room": [1.8, 4.1]}, "bed90": {"name": "Cama 90", "w": 0.95, "d": 1.95, "h": 0.5, "price": [350, 750], "room": [1.8, 4.1]}, "sofabed": {"name": "Sofá cama", "w": 1.4, "d": 2.0, "h": 0.85, "price": [600, 1300], "room": [1.4, 4.4]}, "nightstand": {"name": "Mesilla", "w": 0.4, "d": 0.4, "h": 0.45, "price": [80, 220], "room": [1.2, 0.7]}, "dresser": {"name": "Cómoda", "w": 1.2, "d": 0.5, "h": 0.85, "price": [300, 700], "room": [2.3, 2.5]}, "desk": {"name": "Escritorio", "w": 1.2, "d": 0.6, "h": 0.75, "price": [200, 500], "room": [2.8, 3.8]}, "officechair": {"name": "Silla de oficina", "w": 0.6, "d": 0.6, "h": 1.0, "price": [150, 400], "room": [2.3, 3.8]}, "bookshelf": {"name": "Estantería", "w": 0.9, "d": 0.35, "h": 1.8, "price": [200, 550], "room": [0.7, 4.5]}, "terracechair": {"name": "Sillón de terraza", "w": 0.6, "d": 0.62, "h": 0.75, "price": [120, 300], "room": [0.5, 7.6]}, "sidetable": {"name": "Mesa auxiliar", "w": 0.45, "d": 0.45, "h": 0.55, "price": [60, 180], "room": [0.5, 8.0]}}, "presets": {"equilibrada": {"name": "1 · Equilibrada", "accent": "olive", "premium": false, "items": [["bed160", 2.35, 1.45, 0], ["nightstand", 1.25, 0.65, 0], ["nightstand", 3.365, 0.65, 0], ["sofa3", 2.65, 7.1, 0], ["rug", 2.65, 8.0, 0], ["coffee", 2.6, 8.15, 0], ["tvstand", 2.7, 9.02, 0], ["dining4", 5.05, 7.575, 90], ["chair", 4.32, 7.31, 90], ["chair", 4.32, 8.06, 90], ["chair", 5.78, 7.31, -90], ["chair", 5.78, 8.06, -90], ["terracechair", 0.42, 7.31, 0], ["terracechair", 0.42, 8.66, 0], ["sidetable", 0.42, 7.98, 0], ["plant", 5.78, 6.42, 0], ["sofabed", 1.0, 4.6, 0], ["desk", 2.95, 4.35, 90], ["officechair", 2.32, 4.35, -90]]}, "social": {"name": "2 · Social", "accent": "terra", "premium": true, "items": [["bed160", 2.35, 1.45, 0], ["nightstand", 1.25, 0.65, 0], ["nightstand", 3.365, 0.65, 0], ["sofa2", 2.5, 7.05, 0], ["rug", 2.5, 7.95, 0], ["coffee", 2.5, 8.05, 0], ["tvstand", 2.7, 9.02, 0], ["dining6", 5.05, 7.6, 90], ["chair", 4.3, 6.95, 90], ["chair", 4.3, 7.6, 90], ["chair", 4.3, 8.25, 90], ["chair", 5.8, 6.95, -90], ["chair", 5.8, 7.6, -90], ["chair", 5.8, 8.25, -90], ["terracechair", 0.42, 7.31, 0], ["terracechair", 0.42, 8.66, 0], ["sidetable", 0.42, 7.98, 0], ["bed140", 1.75, 4.05, 0], ["nightstand", 0.65, 3.25, 0], ["nightstand", 2.85, 3.25, 0]]}, "cine": {"name": "3 · Cine y descanso", "accent": "blue", "premium": false, "items": [["bed150", 2.3, 1.45, 0], ["nightstand", 1.25, 0.65, 0], ["nightstand", 3.365, 0.65, 0], ["armchair", 1.1, 2.42, 0], ["lamp", 0.45, 2.68, 0], ["chaise", 2.72, 7.35, 0], ["rug", 2.65, 8.3, 0], ["coffee", 2.65, 8.45, 0], ["tvstand", 2.7, 9.02, 0], ["dining4", 5.05, 7.575, 90], ["chair", 4.32, 7.31, 90], ["chair", 4.32, 8.06, 90], ["chair", 5.78, 7.31, -90], ["chair", 5.78, 8.06, -90], ["terracechair", 0.42, 7.9, 0], ["sidetable", 0.42, 8.62, 0], ["plant", 5.78, 6.42, 0], ["bed90", 1.02, 4.03, 0], ["bed90", 2.72, 4.03, 0], ["nightstand", 1.87, 3.25, 0]]}}, "fixed": [[1.23, 10.85, 3.97, 0.56], [1.46, 9.45, 0.66, 0.68], [4.55, 0.48, 1.3, 0.75], [5.44, 1.34, 0.42, 0.42], [5.35, 1.95, 0.55, 0.6], [4.55, 3.45, 1.25, 0.7], [5.3, 4.35, 0.5, 0.55], [5.34, 5.24, 0.42, 0.42], [0.15, 10.16, 0.7, 0.16]], "doors": [{"name": "la entrada", "r": [5.2, 9.85, 0.91, 1.1]}, {"name": "el paso salón–distribuidor", "r": [3.35, 5.95, 1.0, 0.65]}, {"name": "la puerta del dormitorio 1", "r": [3.3, 2.55, 1.0, 0.75]}, {"name": "la puerta del baño 1", "r": [3.35, 1.9, 1.06, 0.81]}, {"name": "la puerta del dormitorio 2", "r": [2.68, 5.0, 0.65, 0.68]}, {"name": "la puerta del baño 2", "r": [3.4, 4.55, 1.01, 0.85]}, {"name": "la corredera de la terraza", "r": [0.98, 6.95, 0.57, 1.05]}, {"name": "la puerta del tendedero", "r": [0.98, 9.95, 0.72, 0.95]}], "accents": {"olive": "#7a8450", "terra": "#c06b4a", "blue": "#6d8296"}}</script>
 <script>
 (function(){
   var G=JSON.parse(document.getElementById('geo-data').textContent);
@@ -250,6 +321,7 @@ footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--muted);font-size:.
   });
   var te=el('text',{x:5.66,y:10.35,'text-anchor':'middle','font-size':0.26,'font-weight':600});
   te.textContent='Entrada';
+  var fg=document.createElementNS(NS,'g');fg.setAttribute('id','plan-furniture');svg.insertBefore(fg,svg.querySelector('text'));
   document.getElementById('plan2d').appendChild(svg);
 })();
 </script>
@@ -366,40 +438,452 @@ try {
     }
   }
   GEO.wardrobes.forEach(w => wardrobe(w.x, w.z, w.w, w.d, w.doors, w.front));
-  // Dormitorio 1: cama al norte entre mesillas, paso al este hacia el baño 1
-  box(1.55, 0.45, 1.6, 2.0, 0.45, WHITE); box(1.55, 0.45, 1.6, 0.55, 0.55, FABRIC);
-  box(1.05, 0.45, 0.4, 0.4, 0.45, OAK); box(3.25, 0.45, 0.4, 0.4, 0.45, OAK);
-  // Dormitorio 2: dos camas individuales al norte, paso sur ante el armario
-  box(0.55, 3.05, 0.95, 1.95, 0.45, WHITE); box(2.25, 3.05, 0.95, 1.95, 0.45, WHITE);
-  box(1.58, 3.05, 0.45, 0.4, 0.45, OAK);
+  // ---- Elementos fijos de la vivienda (no editables) ----
   // Baño 1: bañera norte, WC y lavabo este
   box(4.55, 0.48, 1.3, 0.75, 0.55, WHITE);
   cyl(5.65, 1.55, 0.21, 0.42, WHITE); box(5.35, 1.95, 0.55, 0.6, 0.85, WHITE);
   // Baño 2: bañera norte contra el bloque, lavabo este, WC sureste
   box(4.55, 3.45, 1.25, 0.7, 0.55, WHITE);
   box(5.3, 4.35, 0.5, 0.55, 0.85, WHITE); cyl(5.55, 5.45, 0.21, 0.42, WHITE);
-  // Salón: sofá noroeste mirando al tabique de la tele, comedor noreste
-  box(1.45, 6.65, 2.1, 0.9, 0.75, FABRIC); box(1.45, 6.65, 2.1, 0.25, 0.95, FABRIC);
-  box(1.7, 6.95, 0.45, 0.45, 0.18, OLIVE, 0.62); box(2.9, 6.95, 0.45, 0.45, 0.18, TERRA, 0.62);
-  box(1.85, 7.85, 1.15, 0.6, 0.38, OAK);
-  box(2.0, 9.18, 1.4, 0.08, 0.85, 0x2c2a26, 0.6); // tele sobre el tabique
-  box(4.65, 6.85, 0.95, 1.45, 0.74, OAK);
-  [[4.38,7.1],[4.38,7.85],[5.66,7.1],[5.66,7.85]].forEach(([x,z]) => box(x, z, 0.24, 0.42, 0.46, FABRIC));
   // Cocina: encimera corrida sur, nevera al noroeste, entrada este libre
   box(1.23, 10.85, 3.97, 0.56, 0.92, 0xe9e2d2); box(1.23, 10.85, 3.97, 0.56, 0.05, 0x8a8f8c, 0.92);
   box(1.85, 10.93, 0.55, 0.4, 0.04, 0x555b58, 0.97);
   box(3.05, 10.92, 0.58, 0.45, 0.03, 0x222222, 0.97);
   box(1.46, 9.45, 0.66, 0.68, 1.9, 0xd7dbd8); // nevera NV, al este del pilar
-  // Terraza estrecha y tendedero
-  box(0.08, 7.0, 0.55, 0.62, 0.72, FABRIC); box(0.08, 8.35, 0.55, 0.62, 0.72, FABRIC);
-  cyl(0.36, 7.98, 0.20, 0.5, OAK);
-  box(0.15, 10.2, 0.7, 0.08, 1.1, 0xb9c0bd, 0.5);
+  box(2.0, 9.18, 1.4, 0.08, 0.85, 0x2c2a26, 0.6); // tele sobre el tabique
+  box(0.15, 10.2, 0.7, 0.08, 1.1, 0xb9c0bd, 0.5); // tendedero
 
   // Cocina premium: península al este de la nevera, taburetes al sur
   const premium = new THREE.Group(); premium.visible = false; home.add(premium);
   box(2.12, 9.45, 1.55, 0.62, 0.92, 0xe9e2d2, 0, premium);
   box(2.12, 9.45, 1.55, 0.62, 0.05, 0x8a8f8c, 0.92, premium);
   [2.45, 3.25].forEach(x => { cyl(x, 10.38, 0.19, 0.68, OAK, 0, premium); });
+
+  // ================= Editor de decoración =================
+  // Patrones adoptados de planificadores open source (blueprint3d,
+  // openPlan3D, floorplan-3d): catálogo con medidas reales, arrastrar con
+  // colisiones, 2D y 3D sincronizados, guardar sin servidor y compartir
+  // el diseño dentro de la URL. La geometría auditada no se toca.
+  const DES = JSON.parse(document.getElementById('design-data').textContent);
+  const CAT = DES.catalog;
+  const accentMat = mat(0x7a8450, 0.9);
+  const rugMat = mat(0x7a8450, 1);
+  const obstacles = [...GEO.walls, ...GEO.pillars,
+    ...GEO.wardrobes.map(w => [w.x, w.z, w.w, w.d]), ...DES.fixed];
+  let nextId = 1;
+  let state = null;
+  let selectedId = null;
+  const history = [];
+  const itemGroup = new THREE.Group(); home.add(itemGroup);
+  const selOutline = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 0.04, 1)),
+    new THREE.LineBasicMaterial({ color: 0xc06b4a }));
+  selOutline.visible = false; home.add(selOutline);
+
+  function footprint(it) {
+    const c = CAT[it.type];
+    const rot = ((it.rot % 180) + 180) % 180 === 90;
+    const w = rot ? c.d : c.w, d = rot ? c.w : c.d;
+    return [it.x - w / 2, it.z - d / 2, w, d];
+  }
+  function overlap(a, b) {
+    return a[0] < b[0] + b[2] - 0.005 && b[0] < a[0] + a[2] - 0.005 &&
+           a[1] < b[1] + b[3] - 0.005 && b[1] < a[1] + a[3] - 0.005;
+  }
+  function inPoly(x, z, pts) {
+    let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const [xi, zi] = pts[i], [xj, zj] = pts[j];
+      if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / (zj - zi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  const inRooms = (x, z) => GEO.rooms.some(r => inPoly(x, z, r.pts));
+  function validItem(it, items) {
+    const c = CAT[it.type];
+    if (c.flat) return inRooms(it.x, it.z);
+    const f = footprint(it);
+    const corners = [[f[0] + .02, f[1] + .02], [f[0] + f[2] - .02, f[1] + .02],
+                     [f[0] + .02, f[1] + f[3] - .02], [f[0] + f[2] - .02, f[1] + f[3] - .02]];
+    if (!corners.every(([x, z]) => inRooms(x, z))) return 'fuera de la estancia';
+    if (obstacles.some(o => overlap(f, o))) return 'choca con pared, pilar, armario o elemento fijo';
+    const door = DES.doors.find(d => overlap(f, d.r));
+    if (door) return 'taparía ' + door.name;
+    if (state && state.premium && overlap(f, [2.12, 9.45, 1.55, 0.62])) return 'choca con la península premium';
+    const other = items.find(o => o.id !== it.id && !CAT[o.type].flat && overlap(f, footprint(o)));
+    if (other) return 'solapa con ' + CAT[other.type].name.toLowerCase();
+    return null;
+  }
+  function lbox(parent, x, z, w, d, h, material, y = 0) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d),
+      typeof material === 'number' ? mat(material) : material);
+    m.position.set(x, y + h / 2, z);
+    m.castShadow = h > 0.25; m.receiveShadow = true; parent.add(m); return m;
+  }
+  function buildItem(it) {
+    const c = CAT[it.type], g = new THREE.Group();
+    const W = c.w, D = c.d;
+    const sofaLike = ['sofa2', 'sofa3', 'chaise', 'sofabed'].includes(it.type);
+    if (sofaLike) {
+      lbox(g, 0, 0, W, D, 0.42, FABRIC, 0.08);
+      lbox(g, 0, -D / 2 + 0.13, W, 0.26, 0.85, FABRIC);
+      lbox(g, -W / 2 + 0.13, 0, 0.26, D, 0.68, FABRIC);
+      if (it.type !== 'chaise') lbox(g, W / 2 - 0.13, 0, 0.26, D, 0.68, FABRIC);
+      else lbox(g, W / 2 - 0.13, -D / 4, 0.26, D / 2, 0.68, FABRIC);
+      lbox(g, -W / 4, -D / 2 + 0.38, 0.42, 0.16, 0.42, accentMat, 0.42);
+      lbox(g, W / 4, -D / 2 + 0.38, 0.42, 0.16, 0.42, accentMat, 0.42);
+    } else if (it.type === 'armchair' || it.type === 'terracechair') {
+      lbox(g, 0, 0, W, D, 0.4, FABRIC, 0.08);
+      lbox(g, 0, -D / 2 + 0.11, W, 0.22, 0.85, FABRIC);
+      lbox(g, -W / 2 + 0.09, 0, 0.18, D, 0.62, FABRIC);
+      lbox(g, W / 2 - 0.09, 0, 0.18, D, 0.62, FABRIC);
+      lbox(g, 0, -D / 2 + 0.32, 0.36, 0.14, 0.36, accentMat, 0.4);
+    } else if (['bed160', 'bed150', 'bed140', 'bed90'].includes(it.type)) {
+      lbox(g, 0, 0, W, D, 0.32, OAK, 0.05);
+      lbox(g, 0, 0.04, W - 0.08, D - 0.1, 0.24, WHITE, 0.32);
+      lbox(g, 0, -D / 2 + 0.06, W, 0.12, 0.95, OAK);
+      lbox(g, 0, D / 2 - 0.42, W - 0.08, 0.8, 0.07, accentMat, 0.56);
+      lbox(g, -W / 4, -D / 2 + 0.34, W / 2 - 0.16, 0.4, 0.14, WHITE, 0.56);
+      if (W > 1.2) lbox(g, W / 4, -D / 2 + 0.34, W / 2 - 0.16, 0.4, 0.14, WHITE, 0.56);
+    } else if (['coffee', 'sidetable', 'dining4', 'dining6', 'desk'].includes(it.type)) {
+      lbox(g, 0, 0, W, D, 0.05, OAK, c.h - 0.05);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) =>
+        lbox(g, sx * (W / 2 - 0.06), sz * (D / 2 - 0.06), 0.06, 0.06, c.h - 0.05, 0x6e5a3e));
+      if (it.type === 'desk') lbox(g, 0, -D / 2 + 0.16, 0.55, 0.04, 0.36, 0x2c2a26, c.h);
+    } else if (it.type === 'chair' || it.type === 'officechair') {
+      lbox(g, 0, 0, W - 0.06, D - 0.08, 0.07, FABRIC, 0.44);
+      lbox(g, 0, -D / 2 + 0.05, W - 0.06, 0.07, 0.5, FABRIC, 0.5);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) =>
+        lbox(g, sx * (W / 2 - 0.06), sz * (D / 2 - 0.06), 0.045, 0.045, 0.44, 0x6e5a3e));
+    } else if (['nightstand', 'dresser', 'tvstand'].includes(it.type)) {
+      lbox(g, 0, 0, W, D, c.h, OAK);
+      lbox(g, 0, D / 2 + 0.012, W - 0.1, 0.025, c.h - 0.14, 0xd8b98a, 0.07);
+      lbox(g, 0, D / 2 + 0.04, 0.16, 0.03, 0.035, BRONZE, c.h - 0.14);
+    } else if (it.type === 'bookshelf') {
+      lbox(g, -W / 2 + 0.03, 0, 0.06, D, c.h, OAK);
+      lbox(g, W / 2 - 0.03, 0, 0.06, D, c.h, OAK);
+      for (let i = 0; i < 5; i++) lbox(g, 0, 0, W, D, 0.045, OAK, 0.05 + i * (c.h - 0.1) / 4);
+      lbox(g, -W / 5, 0, 0.3, D - 0.12, 0.3, accentMat, 0.5);
+      lbox(g, W / 5, 0, 0.26, D - 0.12, 0.24, FABRIC, 1.25);
+    } else if (it.type === 'rug') {
+      const m = lbox(g, 0, 0, W, D, 0.025, rugMat, 0.065);
+      m.castShadow = false;
+    } else if (it.type === 'plant') {
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.15, 0.36, 16), accentMat);
+      pot.position.y = 0.24; pot.castShadow = true; g.add(pot);
+      [[0, 0.85, 0, 0.34], [-0.16, 0.68, 0.08, 0.24], [0.16, 0.72, -0.06, 0.26]].forEach(([x, y, z, r]) => {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 12), mat(0x5d7350, 1));
+        s.position.set(x, y, z); s.castShadow = true; g.add(s);
+      });
+    } else if (it.type === 'lamp') {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.45, 10), mat(BRONZE));
+      pole.position.y = 0.78; g.add(pole);
+      const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.19, 0.3, 16), accentMat);
+      shade.position.y = 1.5; shade.castShadow = true; g.add(shade);
+    }
+    g.position.set(it.x, 0.06, it.z);
+    g.rotation.y = -it.rot * Math.PI / 180;
+    g.traverse(o => { o.userData.itemId = it.id; });
+    return g;
+  }
+  const fmt = n => n.toLocaleString('es-ES') + ' €';
+  function roomOf(it) {
+    const r = GEO.rooms.find(r => inPoly(it.x, it.z, r.pts));
+    return r ? r.name : '—';
+  }
+  function renderPlan() {
+    const fg = document.getElementById('plan-furniture');
+    if (!fg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    fg.innerHTML = '';
+    state.items.forEach(it => {
+      const f = footprint(it);
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', f[0]); r.setAttribute('y', f[1]);
+      r.setAttribute('width', f[2]); r.setAttribute('height', f[3]);
+      r.setAttribute('fill', CAT[it.type].flat ? DES.accents[state.accent] : '#c9a87c');
+      r.setAttribute('fill-opacity', CAT[it.type].flat ? 0.35 : 0.75);
+      r.setAttribute('stroke', it.id === selectedId ? '#c06b4a' : '#8a6f4d');
+      r.setAttribute('stroke-width', it.id === selectedId ? 0.06 : 0.025);
+      fg.appendChild(r);
+    });
+  }
+  function renderShopping() {
+    const groups = {};
+    state.items.forEach(it => { groups[it.type] = (groups[it.type] || 0) + 1; });
+    const ul = document.getElementById('compra-lista');
+    ul.innerHTML = '';
+    let lo = 0, hi = 0;
+    Object.entries(groups).sort((a, b) => CAT[a[0]].name.localeCompare(CAT[b[0]].name)).forEach(([t, n]) => {
+      const c = CAT[t];
+      lo += c.price[0] * n; hi += c.price[1] * n;
+      const li = document.createElement('li');
+      li.textContent = n + ' × ' + c.name + ' (' + Math.round(c.w * 100) + '×' + Math.round(c.d * 100) + ' cm) — ' +
+        fmt(c.price[0] * n) + '–' + fmt(c.price[1] * n);
+      ul.appendChild(li);
+    });
+    document.getElementById('compra-total').textContent =
+      'Total orientativo del diseño: ' + fmt(lo) + '–' + fmt(hi) + '.';
+  }
+  function renderWarnings(extra) {
+    const msgs = [];
+    if (extra) msgs.push(extra);
+    const sofa = state.items.find(i => ['sofa2', 'sofa3', 'chaise'].includes(i.type));
+    const tv = state.items.find(i => i.type === 'tvstand');
+    if (sofa && tv) {
+      const dist = Math.hypot(sofa.x - tv.x, sofa.z - tv.z);
+      const inches = Math.round(dist * 100 / 2.54 * 0.58 / 5) * 5;
+      msgs.push('Distancia sofá–tele: ' + dist.toFixed(2).replace('.', ',') +
+        ' m → tele orientativa de unas ' + inches + '″.');
+    }
+    const dining = state.items.find(i => i.type === 'dining4' || i.type === 'dining6');
+    if (dining) {
+      const seats = state.items.filter(i => i.type === 'chair' &&
+        Math.hypot(i.x - dining.x, i.z - dining.z) < 1.35).length;
+      msgs.push('Comedor con ' + seats + ' sillas alrededor de la mesa.');
+    }
+    if (state.premium) msgs.push('Cocina premium activa: el paso entre península y encimera queda estrecho, como advierte el plano.');
+    const box = document.getElementById('avisos');
+    box.textContent = msgs.length ? msgs.join(' ') : 'Sin avisos: todos los pasos están libres.';
+    box.className = extra ? 'warn' : '';
+    box.id = 'avisos';
+  }
+  function renderSelection() {
+    const it = state.items.find(i => i.id === selectedId);
+    const bar = document.getElementById('sel-bar');
+    if (!it) { bar.className = ''; selOutline.visible = false; return; }
+    const c = CAT[it.type];
+    document.getElementById('sel-name').textContent = c.name;
+    document.getElementById('sel-info').textContent =
+      Math.round(c.w * 100) + '×' + Math.round(c.d * 100) + ' cm · ' + roomOf(it) +
+      ' · ' + fmt(c.price[0]) + '–' + fmt(c.price[1]);
+    bar.className = 'on';
+    const f = footprint(it);
+    selOutline.scale.set(f[2] + 0.08, 1, f[3] + 0.08);
+    selOutline.position.set(it.x, 0.1, it.z);
+    selOutline.visible = true;
+  }
+  function renderAll(extra) {
+    itemGroup.clear();
+    state.items.forEach(it => itemGroup.add(buildItem(it)));
+    premium.visible = state.premium;
+    document.getElementById('btn-premium').setAttribute('aria-pressed', String(state.premium));
+    accentMat.color.set(DES.accents[state.accent]);
+    rugMat.color.set(DES.accents[state.accent]).lerp(new THREE.Color(0xf5efe3), 0.55);
+    document.querySelectorAll('[data-accent]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.accent === state.accent)));
+    document.querySelectorAll('[data-preset]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.preset === state.preset)));
+    const nameInput=document.getElementById('design-name'); if(document.activeElement!==nameInput) nameInput.value=state.name||'';
+    renderPlan(); renderShopping(); renderSelection(); renderWarnings(extra);
+    document.getElementById('btn-undo').disabled = !history.length;
+  }
+  function snapshot() { return JSON.parse(JSON.stringify(state)); }
+  function pushHistory() {
+    history.push(snapshot());
+    if (history.length > 60) history.shift();
+    document.getElementById('btn-undo').disabled = false;
+  }
+  function applyPreset(key) {
+    const p = DES.presets[key];
+    state = { name: p.name, preset: key, accent: p.accent, premium: p.premium,
+      items: p.items.map(([type, x, z, rot]) => ({ id: nextId++, type, x, z, rot })) };
+    selectedId = null;
+    renderAll();
+  }
+  function encodeState() {
+    const compact = { n: state.name, a: state.accent, p: state.premium ? 1 : 0,
+      i: state.items.map(i => [i.type, +i.x.toFixed(2), +i.z.toFixed(2), i.rot]) };
+    return btoa(unescape(encodeURIComponent(JSON.stringify(compact))))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeState(code) {
+    const json = decodeURIComponent(escape(atob(code.replace(/-/g, '+').replace(/_/g, '/'))));
+    const c = JSON.parse(json);
+    if (!c || !Array.isArray(c.i) || !c.i.every(i => CAT[i[0]])) throw new Error('diseño no válido');
+    return { name: c.n || 'Diseño compartido', preset: null,
+      accent: DES.accents[c.a] ? c.a : 'olive', premium: !!c.p,
+      items: c.i.map(([type, x, z, rot]) => ({ id: nextId++, type, x, z, rot: rot || 0 })) };
+  }
+  // Arrastrar muebles con el dedo o el ratón; el resto gira la cámara
+  const ray = new THREE.Raycaster();
+  const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.06);
+  let drag = null, downAt = null;
+  function pointerNDC(e) {
+    const r = renderer.domElement.getBoundingClientRect();
+    return new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1,
+      -((e.clientY - r.top) / r.height) * 2 + 1);
+  }
+  function floorPoint(e) {
+    ray.setFromCamera(pointerNDC(e), camera);
+    const p = new THREE.Vector3();
+    return ray.ray.intersectPlane(floorPlane, p) ? p : null;
+  }
+  renderer.domElement.addEventListener('pointerdown', e => {
+    downAt = [e.clientX, e.clientY];
+    ray.setFromCamera(pointerNDC(e), camera);
+    const hit = ray.intersectObjects(itemGroup.children, true)[0];
+    if (!hit) return;
+    const it = state.items.find(i => i.id === hit.object.userData.itemId);
+    if (!it) return;
+    const p = floorPoint(e);
+    selectedId = it.id;
+    drag = { it, dx: it.x - p.x, dz: it.z - p.z, moved: false, before: snapshot() };
+    controls.enabled = false;
+    renderer.domElement.setPointerCapture(e.pointerId);
+    renderSelection(); renderPlan();
+  });
+  renderer.domElement.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const p = floorPoint(e); if (!p) return;
+    const snap = v => Math.round(v / 0.05) * 0.05;
+    const nx = snap(p.x + drag.dx), nz = snap(p.z + drag.dz);
+    const tries = [[nx, nz], [nx, drag.it.z], [drag.it.x, nz]];
+    for (const [x, z] of tries) {
+      const cand = { ...drag.it, x, z };
+      if (!validItem(cand, state.items)) {
+        if (x !== drag.it.x || z !== drag.it.z) drag.moved = true;
+        drag.it.x = x; drag.it.z = z;
+        const g = itemGroup.children[state.items.indexOf(drag.it)];
+        if (g) g.position.set(x, 0.06, z);
+        renderSelection(); renderPlan();
+        return;
+      }
+    }
+    renderWarnings('Ahí no cabe: ' + validItem({ ...drag.it, x: nx, z: nz }, state.items) + '.');
+  });
+  function endDrag(e) {
+    if (drag) {
+      if (drag.moved) { history.push(drag.before); state.preset = null; }
+      drag = null; controls.enabled = true;
+      renderAll();
+    } else if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 6) {
+      selectedId = null; renderSelection(); renderPlan();
+    }
+    downAt = null;
+  }
+  renderer.domElement.addEventListener('pointerup', endDrag);
+  renderer.domElement.addEventListener('pointercancel', endDrag);
+
+  function findFree(type, near) {
+    const hint = near || CAT[type].room;
+    const cands = [];
+    for (let x = 0.35; x <= 5.95; x += 0.1)
+      for (let z = 0.55; z <= 11.15; z += 0.1)
+        cands.push([Math.hypot(x - hint[0], z - hint[1]), +x.toFixed(2), +z.toFixed(2)]);
+    cands.sort((a, b) => a[0] - b[0]);
+    for (const [, x, z] of cands)
+      for (const rot of [0, 90]) {
+        const cand = { id: -1, type, x, z, rot };
+        if (!validItem(cand, state.items)) return cand;
+      }
+    return null;
+  }
+  // Catálogo
+  const catalogEl = document.getElementById('catalog');
+  Object.entries(CAT).forEach(([type, c]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<b>' + c.name + '</b><span>' + Math.round(c.w * 100) + '×' +
+      Math.round(c.d * 100) + ' cm · ' + fmt(c.price[0]) + '–' + fmt(c.price[1]) + '</span>';
+    b.addEventListener('click', () => {
+      const spot = findFree(type);
+      if (!spot) { renderWarnings('No queda hueco válido para ' + c.name.toLowerCase() + ' sin tapar pasos.'); return; }
+      pushHistory();
+      const it = { ...spot, id: nextId++ };
+      state.items.push(it); state.preset = null; selectedId = it.id;
+      renderAll(c.name + ' añadido en ' + roomOf(it) + '; arrástralo a su sitio.');
+    });
+    catalogEl.appendChild(b);
+  });
+  document.querySelectorAll('[data-preset]').forEach(b =>
+    b.addEventListener('click', () => { pushHistory(); applyPreset(b.dataset.preset); }));
+  document.querySelectorAll('[data-accent]').forEach(b =>
+    b.addEventListener('click', () => { pushHistory(); state.accent = b.dataset.accent; renderAll(); }));
+  document.getElementById('btn-undo').addEventListener('click', () => {
+    if (!history.length) return;
+    state = history.pop(); selectedId = null; renderAll();
+  });
+  document.getElementById('btn-rot').addEventListener('click', () => {
+    const it = state.items.find(i => i.id === selectedId); if (!it) return;
+    const cand = { ...it, rot: (it.rot + 90) % 360 };
+    const err = validItem(cand, state.items);
+    if (err) { renderWarnings('No se puede girar ahí: ' + err + '.'); return; }
+    pushHistory(); it.rot = cand.rot; state.preset = null; renderAll();
+  });
+  document.getElementById('btn-dup').addEventListener('click', () => {
+    const it = state.items.find(i => i.id === selectedId); if (!it) return;
+    const spot = findFree(it.type, [it.x + 0.6, it.z + 0.6]);
+    if (!spot) { renderWarnings('No queda hueco válido para duplicar.'); return; }
+    pushHistory();
+    const copy = { ...spot, id: nextId++ };
+    state.items.push(copy); selectedId = copy.id; state.preset = null; renderAll();
+  });
+  document.getElementById('btn-del').addEventListener('click', () => {
+    if (selectedId == null) return;
+    pushHistory();
+    state.items = state.items.filter(i => i.id !== selectedId);
+    selectedId = null; state.preset = null; renderAll();
+  });
+  // Guardar en este navegador y compartir por enlace
+  const LS_KEY = 'casa-estela-designs';
+  function savedDesigns() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function refreshSaved() {
+    const sel = document.getElementById('saved-list');
+    sel.innerHTML = '<option value="">Diseños guardados…</option>';
+    Object.keys(savedDesigns()).sort().forEach(name => {
+      const o = document.createElement('option'); o.value = name; o.textContent = name; sel.appendChild(o);
+    });
+  }
+  document.getElementById('btn-save').addEventListener('click', () => {
+    const name = document.getElementById('design-name').value.trim() || 'Sin nombre';
+    state.name = name;
+    const all = savedDesigns(); all[name] = encodeState();
+    try { localStorage.setItem(LS_KEY, JSON.stringify(all)); } catch (e) {}
+    refreshSaved(); renderAll('Diseño «' + name + '» guardado en este navegador.');
+  });
+  document.getElementById('btn-load').addEventListener('click', () => {
+    const name = document.getElementById('saved-list').value;
+    const code = savedDesigns()[name];
+    if (!code) return;
+    pushHistory(); state = decodeState(code); selectedId = null;
+    renderAll('Diseño «' + name + '» abierto.');
+  });
+  document.getElementById('btn-del-design').addEventListener('click', () => {
+    const name = document.getElementById('saved-list').value;
+    if (!name) return;
+    const all = savedDesigns(); delete all[name];
+    try { localStorage.setItem(LS_KEY, JSON.stringify(all)); } catch (e) {}
+    refreshSaved(); renderWarnings('Diseño «' + name + '» borrado de este navegador.');
+  });
+  document.getElementById('btn-share').addEventListener('click', async () => {
+    state.name = document.getElementById('design-name').value.trim() || state.name;
+    const url = location.origin + location.pathname + '#d=' + encodeState();
+    const input = document.getElementById('share-link');
+    input.value = url;
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Casa Estela · ' + state.name, url }); return; }
+      await navigator.clipboard.writeText(url);
+      renderWarnings('Enlace copiado: quien lo abra verá este diseño exacto.');
+    } catch (e) {
+      input.select();
+      renderWarnings('Enlace listo en la casilla: cópialo y compártelo.');
+    }
+  });
+  refreshSaved();
+  // Diseño inicial: el del enlace si lo hay; si no, la propuesta equilibrada
+  let fromLink = false;
+  if (location.hash.startsWith('#d=')) {
+    try { state = decodeState(location.hash.slice(3)); fromLink = true; } catch (e) {}
+  }
+  if (!state) {
+    const p = DES.presets.equilibrada;
+    state = { name: p.name, preset: 'equilibrada', accent: p.accent, premium: p.premium,
+      items: p.items.map(([type, x, z, rot]) => ({ id: nextId++, type, x, z, rot })) };
+  }
+  renderAll(fromLink ? 'Diseño abierto desde el enlace compartido: es exactamente el que te enviaron.' : undefined);
 
   // Etiquetas
   function label(text, x, z, y = 1.55) {
@@ -434,8 +918,11 @@ try {
     b.addEventListener('click', () => goView(b.dataset.view)));
   const btnPremium = document.getElementById('btn-premium');
   btnPremium.addEventListener('click', () => {
-    premium.visible = !premium.visible;
-    btnPremium.setAttribute('aria-pressed', String(premium.visible));
+    pushHistory();
+    state.premium = !state.premium; state.preset = null;
+    const blocked = state.premium && state.items.some(i => !CAT[i.type].flat &&
+      overlap(footprint(i), [2.12, 9.45, 1.55, 0.62]));
+    renderAll(blocked ? 'Ojo: algún mueble queda sobre la península premium; muévelo.' : undefined);
   });
   const btnWalls = document.getElementById('btn-walls');
   btnWalls.addEventListener('click', () => {

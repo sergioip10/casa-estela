@@ -1,7 +1,15 @@
 # Casa Estela
 
-Versión web estática y compartible del proyecto de nuestra casa futura (promoción Estela, Portal 2, P02-B): maqueta 3D interactiva con Three.js (girar, acercar, vistas por estancia, cocina premium y paredes altas/bajas), plano esquemático por estancias con superficies, tres propuestas de vivienda completa con pros y contras, criterio de coherencia decorativa, checklist de decisiones y presupuesto orientativo por estancia.
+Versión web estática y compartible del proyecto de nuestra casa futura (promoción Estela, Portal 2, P02-B): maqueta 3D interactiva con Three.js fiel a la distribución del plano comercial, plano 2D dibujado desde las mismas coordenadas, tres propuestas de vivienda completa con pros y contras, criterio de coherencia decorativa, checklist de decisiones y presupuesto orientativo por estancia.
 
-Es una página única (`index.html`; la librería 3D se carga desde CDN) pensada para abrirla en el móvil y decidir en pareja. La checklist se guarda en el navegador de cada uno. Las superficies son las del plano comercial; la geometría de la maqueta sigue la distribución del plano comercial (zona de noche al norte, salón y cocina abierta al sur, terraza y tendedero en la franja oeste, entrada por el sureste) con medidas aproximadas.
+## Decorar en pareja
 
-La versión completa e interactiva (editor por estancias y diseños guardados) vive en Muse; este repositorio es la copia pública para compartir.
+La sección «Decorar» convierte la maqueta en un editor:
+
+- **Arrastrar muebles** con el dedo o el ratón, con colisiones: no atraviesan paredes, pilares ni armarios, ni tapan puertas o pasos. El plano 2D se actualiza a la vez.
+- **Tres propuestas aplicables con un toque** (equilibrada, social con cocina premium y cine/descanso), cada una con su color de acento.
+- **Catálogo de 24 muebles con medidas reales** para añadir, girar, duplicar y quitar piezas, con deshacer.
+- **Guardar diseños con nombre** en el navegador y **compartirlos por enlace**: el diseño viaja dentro de la URL, sin servidor ni cuentas; quien abre el enlace ve exactamente esa distribución y puede seguir editándola.
+- **Lista de compra automática** del diseño con rangos orientativos, y avisos útiles como la distancia sofá–tele y el tamaño de tele recomendado.
+
+Es una página única (`index.html`; la librería 3D se carga desde CDN) pensada para abrirla en el móvil. Las superficies son las del plano comercial; la geometría sigue su distribución (zona de noche al norte, salón y cocina abierta al sur, terraza y tendedero en la franja oeste, entrada por el sureste) con medidas aproximadas que habrá que confirmar en obra. Los precios de muebles son rangos orientativos de mercado.
